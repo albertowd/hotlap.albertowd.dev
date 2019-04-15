@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt_BR">
+
+<head>
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-135304836-1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'UA-135304836-1');
+    </script>
+
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+    <meta property="og:description" content="Classificação dos tempos dos Hotlaps do Velopark." />
+    <meta property="og:image" content="http://albertowd.com.br/hotlap/img/facebook-meta-stands.jpg" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Classificação Hotlap" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="http://albertowd.com.br/hotlap/index.html" />
+    <link rel="icon" sizes="32x32" href="img/favicon-32x32.png" type="image/png">
+    <title>Classificação Hotlap Velopark</title>
+</head>
+
+<body class="bg-vp-dark text-light">
+    <header class="header">
+        <div class="bg-orange container p-1 text-center title">
+            <h2>HOT<span class="bg-green orange">LAP</span></h2>
+            <h1 class="green">VELOPARK</h1>
+        </div>
+    </header>
+    <div class="orange container mt-5 text-center">
+        <h2>CLASSIFICAÇÃO</h2>
+    </div>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-5 d-none d-md-block sort" id="filter-toggler" onclick="toggleFilter()">
+                <i class="fas fa-search"></i> <i class="fas fa-angle-up"></i>
+            </div>
+            <div class="col-12 col-md-7 text-right">
+                <div class="form-check sort">
+                    <input class="form-check-input" id="best" onchange="sort('.sorted')" type="checkbox">
+                    <label class="form-check-label" for="best">Melhor por Piloto</label>
+                </div>
+            </div>
+            <div class="col-12 d-block d-md-none sort" id="filter-toggler-mb" onclick="toggleFilter()">
+                <i class="fas fa-search"></i> <i class="fas fa-angle-up"></i>
+            </div>
+        </div>
+        <div class="row" id="filter-row">
+            <div class="d-none d-md-block col-md-1 my-1">
+                <button class="apply btn btn-warning w-100" onclick="filter()" type="button"><i
+                        class="far fa-check-circle"></i></button>
+            </div>
+            <div class="col-12 col-md-1 my-1">
+                <input class="form-control" name="brand_filter" placeholder="Marca..." type="text">
+            </div>
+            <div class="col-12 col-md-2 my-1">
+                <input class="form-control" name="car_filter" placeholder="Carro..." type="text">
+            </div>
+            <div class="col-12 col-md-1 my-1">
+                <input class="form-control" name="year_filter" placeholder="Ano..." type="text">
+            </div>
+            <div class="col-12 col-md-4 my-1">
+                <input class="form-control" name="name_filter" placeholder="Piloto..." type="text">
+            </div>
+            <div class="d-none d-md-block col-md-2"></div>
+            <div class="col-12 col-md-1 my-1">
+                <select class="form-control" name="edition_filter">
+                    <option value="">Todas</option>
+                    <option value="1">1ª Edição</option>
+                    <option value="2">2ª Edição</option>
+                    <option value="3">3ª Edição</option>
+                    <option value="4">4ª Edição</option>
+                </select>
+            </div>
+            <div class="col-12 d-block d-md-none my-1">
+                <button class="apply btn btn-warning w-100" onclick="filter()" type="button"><i
+                        class="far fa-check-circle"></i></button>
+            </div>
+        </div>
+        <div class="header row">
+            <div class="col-md-1 col-2">#</div>
+            <div class="col-md-1 d-none d-md-block sort" onclick="toggleSort(this)">Marca</div>
+            <div class="col-md-2 d-none d-md-block sort" onclick="toggleSort(this)">Carro</div>
+            <div class="col-md-1 d-none d-md-block sort" onclick="toggleSort(this)">Ano</div>
+            <div class="col-md-4 d-none d-md-block sort" onclick="toggleSort(this)">Piloto</div>
+            <div class="col-10 d-md-none sort">Inscrição</div>
+            <div class="col-md-2 col-sm sort text-right" onclick="toggleSort(this)">Tempo</div>
+            <div class="col-md-1 d-none d-md-block sort" onclick="toggleSort(this)">Edição</div>
+        </div>
+        <div id="content"></div>
+        <div class="row text-center">
+            <div class="col-md-1 d-none d-md-block"></div>
+            <div class="col-12 col-md-2" id="editions"></div>
+            <div class="col-6 col-md-2" id="entries"></div>
+            <div class="col-6 col-md-2" id="brands"></div>
+            <div class="col-6 col-md-2" id="cars"></div>
+            <div class="col-6 col-md-2" id="drivers"></div>
+            <div class="col-md-1 d-none d-md-block"></div>
+        </div>
+        <div class="row">
+            <div class="col-12 col-md-6 mt-2 text-center">
+                <canvas class="w-100" id="chart-time" style="height: 304px"></canvas>
+            </div>
+            <div class="col-12 col-md-6 mt-2 text-center">
+                <canvas class="w-100" id="chart-stat" style="height: 304px"></canvas>
+            </div>
+        </div>
+    </div>
+    <footer class="footer text-center">
+        <div class="vp-footer w-100">
+            <img alt="Velopark" class="position-absolute" src="img/logo_velopark.png" title="Velopark">
+        </div>
+        <div class="bg-orange container-fluid vp-footer">
+            <div class="align-items-center h-100 row">
+                <div class="col-6">
+                    <a href="https://www.facebook.com/Velopark/"> <i class="fab fa-facebook-square"></i></a>
+                    <a href="https://www.instagram.com/velopark/"> <i class="fab fa-instagram"></i></a>
+                    <a href="https://www.twitter.com/velopark"> <i class="fab fa-twitter"></i></a>
+                    <div class="d-inline"> /VELOPARK</div>
+                </div>
+                <div class="col-6">
+                    <a href="https://www.velopark.com.br">www.velopark.com.br</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+
+<link href="css/bootstrap-4.3.1.min.css" rel="stylesheet">
+<link href="css/fontawesome-5.7.2.min.css" rel="stylesheet">
+
+<script src="js/chartjs-2.7.3.bundle.min.js"></script>
+<script src="js/jquery-3.3.1.min.js"></script>
+<script src="js/bootstrap-4.3.1.bundle.min.js"></script>
+
+<link href="css/index.css" rel="stylesheet">
+<script src="js/index.js"></script>
+<script src="js/helpers/time.js"></script>
+
+</html>

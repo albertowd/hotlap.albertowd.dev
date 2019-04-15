@@ -1,0 +1,1 @@
+rsync -ahnPrvz --delete www/* albertowd@albertowd.com.br:/var/www/albertowd.com.br/hotlap/
