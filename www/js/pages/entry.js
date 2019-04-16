@@ -32,16 +32,17 @@ $(document).ready(function () {
     $('#car-img').attr('src', '../img/entries/' + img + '.jpg');
     $('#driver').text(entry.name);
 
-    $.getJSON('../data/results.json?nocache=' + (new Date().getTime()), function (data) {
-        const entries = getEntries(entry, data);
+    const cacheTimeout = Math.floor(new Date().getTime() / 600000);
+    $.getJSON('http://albertowd.com.br:27016/result?nocache=' + cacheTimeout, function (data) {
+        const entries = getEntries(entry, data._items);
         const times = getTimes(entries);
 
         $('#videos').toggleClass('d-none', !entries.reduce(function (hasVideo, entry) { return hasVideo || null != entry.video }, false)).attr('href', getVideosRef(entry));
         $('#best').text(milliToStr(times.reduce(function (accumulator, entryTime) { return accumulator < entryTime ? accumulator : entryTime; }, 9999999)));
         $('#editions').text(entries.map(function (entry) { return entry.edition + 'ª'; }).join(', '));
 
-        $.getJSON('../data/editions.json?nocache=' + (new Date().getTime()), function (data) {
-            const editions = data;
+        $.getJSON('http://albertowd.com.br:27016/edition?nocache=' + cacheTimeout, function (data) {
+            const editions = data._items;
 
             const temps = entries.map(function (entry) {
                 const edition = editions.find(function (edition) { return entry.edition == edition.edition; })
