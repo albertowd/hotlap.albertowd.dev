@@ -24,6 +24,10 @@ a:hover {
     color: #1fcbb1;
 }
 
+.grey {
+    color: #555555;
+}
+
 .footer {
     font-weight: bold;
 }

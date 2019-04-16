@@ -21,19 +21,25 @@ $(document).ready(function () {
     $('#car').html('<small>' + entry.brand + (entry.car ? ' ' + entry.car : '') + (entry.year ? ' ' + entry.year : '') + '</small>');
     $('#driver').text(entry.name);
 
-    $.getJSON('../data/results.json?nocache=' + (new Date().getTime()), function (data) {
-        const entries = getEntries(entry, data);
-        $.getJSON('../data/editions.json?nocache=' + (new Date().getTime()), function (data) {
-            const editions = data;
+    const cacheTimeout = Math.floor(new Date().getTime() / 600000);
+    $.getJSON('http://albertowd.com.br:27016/result?nocache=' + cacheTimeout, function (data) {
+        const entries = getEntries(entry, data._items);
 
+        $.getJSON('http://albertowd.com.br:27016/edition?nocache=' + cacheTimeout, function (data) {
+            const editions = data._items;
             const videos = $('#videos').empty();
-            for (const entry of entries) {
+
+            for (const entry of entries.reverse()) {
                 const edition = editions.find(function (edition) { return entry.edition == edition.edition; });
                 if (entry.video) {
                     const row = $('<div>').addClass('green mt-5 text-center');
                     row.append($('<h3>' + entry.edition + 'ª Edição - ' + entry.time + '</h3>'));
-                    const weather = (edition.clouds ? ['cloud'] : []).concat([edition.light ? 'sun' : 'moon']).concat(edition.rain ? ['rain'] : []);
-                    row.append($('<h4 class="orange">' + edition['temp-min'] + 'Cº - ' + edition['temp-max'] + 'Cº <i class="fas fa-' + weather.join('-') + '"></i></h4>'));
+
+                    let weather = '<i class="' + (edition.clouds ? '' : 'grey ') + 'fas fa-cloud"></i>';
+                    weather += edition.light ? ' <i class="fas fa-sun"></i>' : ' <i class="fas fa-moon"></i>';
+                    weather += ' <i class="' + (edition.rain ? '' : 'grey ') + 'fas fa-tint"></i>';
+                    weather += ' <i class="' + (edition.snow ? '' : 'grey ') + 'fas fa-snowflake"></i>';
+                    row.append($('<h4 class="orange">' + weather + '\t(' + edition['temp-min'] + ' - ' + edition['temp-max'] + 'Cº)</h4>'));
 
                     if (0 < entry.video.indexOf('youtube')) {
                         const wrapper = $('<div>').addClass('yt-video');
