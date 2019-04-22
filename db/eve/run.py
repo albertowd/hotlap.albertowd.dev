@@ -62,8 +62,8 @@ SETTINGS = {
         }
     },
     'MONGO_DBNAME': 'vp',
-    'MONGO_HOST': os.environ.get('MONGO_HOST', 'mongo'),
-    'MONGO_PORT': int(os.environ.get('MONGO_PORT', '27017')),
+    'MONGO_HOST': 'mongo',
+    'MONGO_PORT': 27017,
     'PAGINATION': False,
     'PUBLIC_METHODS': ['GET'],
     'QUERY_MAX_RESULTS': 500,
