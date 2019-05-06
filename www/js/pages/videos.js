@@ -21,11 +21,10 @@ $(document).ready(function () {
     $('#car').html('<small>' + entry.brand + (entry.car ? ' ' + entry.car : '') + (entry.year ? ' ' + entry.year : '') + '</small>');
     $('#driver').text(entry.name);
 
-    const cacheTimeout = Math.floor(new Date().getTime() / 600000);
-    $.getJSON(getUrl() + '/result?nocache=' + cacheTimeout, function (data) {
+    $.getJSON(getUrl() + '/result', function (data) {
         const entries = getEntries(entry, data._items);
 
-        $.getJSON(getUrl() + '/edition?nocache=' + cacheTimeout, function (data) {
+        $.getJSON(getUrl() + '/edition', function (data) {
             const editions = data._items.sort((a, b) => {
                 return a.edition - b.edition;
             });

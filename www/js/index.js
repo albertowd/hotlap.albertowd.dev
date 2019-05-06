@@ -160,6 +160,7 @@ function updateTable(sorted) {
         let link = getEntryRef(entry);
         let videos = getVideosRef(entry);
         let mb = entry.name + ' (' + entry.brand + (entry.car ? ' ' + entry.car : '') + (entry.year ? ' - ' + entry.year : '') + ')';
+        const editionHref = '<a href="' + encodeURI('pages/editions.html#edition-' + entry.edition) + '">' + entry.edition + 'ª</a>';
         let row = $('<div class="row">').addClass(index < 3 ? 'orange' : 'green');
 
         row.append($('<div class="col-md-1 col-2">').text((index + 1).toString()));
@@ -169,7 +170,7 @@ function updateTable(sorted) {
         row.append($('<div class="col-md-4 d-none d-md-block">').html(entry.name + link + videos));
         row.append($('<div class="col-10 d-md-none">').html(mb + link + videos));
         row.append($('<div class="col-md-2 text-right">').text(entry.time ? entry.time : '-'));
-        row.append($('<div class="col-md-1 d-none d-md-block">').text(entry.edition + 'ª'));
+        row.append($('<div class="col-md-1 d-none d-md-block">').html(editionHref));
 
         row.data('entry', entry);
         board.append(row);
@@ -180,8 +181,7 @@ function updateTable(sorted) {
  * Load the results.
  */
 $(document).ready(function () {
-    const cacheTimeout = Math.floor(new Date().getTime() / 600000);
-    $.getJSON(getUrl() + '/result?nocache=' + cacheTimeout, function (data) {
+    $.getJSON(getUrl() + '/result', function (data) {
         times = data._items;
         $('#brands').text([... new Set(times.map(entry => entry.brand))].length + ' Marcas');
         $('#cars').text([... new Set(times.map(entry => entry.car))].length + ' Carros');
@@ -191,7 +191,7 @@ $(document).ready(function () {
         toggleFilter();
         toggleSort($('.sort:contains("Tempo")'));
 
-        $.getJSON(getUrl() + '/edition?nocache=' + cacheTimeout, function (data) {
+        $.getJSON(getUrl() + '/edition', function (data) {
             const editions = data._items.sort((a, b) => {
                 return a.edition - b.edition;
             });

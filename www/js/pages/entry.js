@@ -32,8 +32,7 @@ $(document).ready(function () {
     $('#car-img').attr('src', '../img/entries/' + img + '.jpg');
     $('#driver').text(entry.name);
 
-    const cacheTimeout = Math.floor(new Date().getTime() / 600000);
-    $.getJSON(getUrl() + '/result?nocache=' + cacheTimeout, function (data) {
+    $.getJSON(getUrl() + '/result', function (data) {
         const entries = getEntries(entry, data._items);
         const times = getTimes(entries);
 
@@ -41,7 +40,7 @@ $(document).ready(function () {
         $('#best').text(milliToStr(times.reduce(function (accumulator, entryTime) { return accumulator < entryTime ? accumulator : entryTime; }, 9999999)));
         $('#editions').text(entries.map(function (entry) { return entry.edition + 'ª'; }).join(', '));
 
-        $.getJSON(getUrl() + '/edition?nocache=' + cacheTimeout, function (data) {
+        $.getJSON(getUrl() + '/edition', function (data) {
             const editions = data._items.sort((a, b) => {
                 return a.edition - b.edition;
             });
