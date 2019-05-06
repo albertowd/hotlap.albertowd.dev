@@ -33,7 +33,7 @@ $(document).ready(function () {
     $('#driver').text(entry.name);
 
     const cacheTimeout = Math.floor(new Date().getTime() / 600000);
-    $.getJSON('http://albertowd.com.br:27016/result?nocache=' + cacheTimeout, function (data) {
+    $.getJSON(getUrl() + '/result?nocache=' + cacheTimeout, function (data) {
         const entries = getEntries(entry, data._items);
         const times = getTimes(entries);
 
@@ -41,8 +41,10 @@ $(document).ready(function () {
         $('#best').text(milliToStr(times.reduce(function (accumulator, entryTime) { return accumulator < entryTime ? accumulator : entryTime; }, 9999999)));
         $('#editions').text(entries.map(function (entry) { return entry.edition + 'ª'; }).join(', '));
 
-        $.getJSON('http://albertowd.com.br:27016/edition?nocache=' + cacheTimeout, function (data) {
-            const editions = data._items;
+        $.getJSON(getUrl() + '/edition?nocache=' + cacheTimeout, function (data) {
+            const editions = data._items.sort((a, b) => {
+                return a.edition - b.edition;
+            });
 
             const temps = entries.map(function (entry) {
                 const edition = editions.find(function (edition) { return entry.edition == edition.edition; })

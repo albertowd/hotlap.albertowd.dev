@@ -22,11 +22,14 @@ $(document).ready(function () {
     $('#driver').text(entry.name);
 
     const cacheTimeout = Math.floor(new Date().getTime() / 600000);
-    $.getJSON('http://albertowd.com.br:27016/result?nocache=' + cacheTimeout, function (data) {
+    $.getJSON(getUrl() + '/result?nocache=' + cacheTimeout, function (data) {
         const entries = getEntries(entry, data._items);
 
-        $.getJSON('http://albertowd.com.br:27016/edition?nocache=' + cacheTimeout, function (data) {
-            const editions = data._items;
+        $.getJSON(getUrl() + '/edition?nocache=' + cacheTimeout, function (data) {
+            const editions = data._items.sort((a, b) => {
+                return a.edition - b.edition;
+            });
+
             const videos = $('#videos').empty();
 
             for (const entry of entries.reverse()) {
@@ -39,7 +42,8 @@ $(document).ready(function () {
                     weather += edition.light ? ' <i class="fas fa-sun"></i>' : ' <i class="fas fa-moon"></i>';
                     weather += ' <i class="' + (edition.rain ? '' : 'grey ') + 'fas fa-tint"></i>';
                     weather += ' <i class="' + (edition.snow ? '' : 'grey ') + 'fas fa-snowflake"></i>';
-                    row.append($('<h4 class="orange">' + weather + '\t(' + edition['temp-min'] + ' - ' + edition['temp-max'] + 'Cº)</h4>'));
+                    const bug = edition.bugs ? ' <img src="../img/icons/mosquito.png"></img>' : '';
+                    row.append($('<h4 class="orange">' + weather + bug + '\t(' + edition['temp-min'] + ' - ' + edition['temp-max'] + 'Cº)</h4>'));
 
                     if (0 < entry.video.indexOf('youtube')) {
                         const wrapper = $('<div>').addClass('yt-video');

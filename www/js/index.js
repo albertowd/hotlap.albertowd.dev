@@ -181,7 +181,7 @@ function updateTable(sorted) {
  */
 $(document).ready(function () {
     const cacheTimeout = Math.floor(new Date().getTime() / 600000);
-    $.getJSON('http://albertowd.com.br:27016/result?nocache=' + cacheTimeout, function (data) {
+    $.getJSON(getUrl() + '/result?nocache=' + cacheTimeout, function (data) {
         times = data._items;
         $('#brands').text([... new Set(times.map(entry => entry.brand))].length + ' Marcas');
         $('#cars').text([... new Set(times.map(entry => entry.car))].length + ' Carros');
@@ -191,8 +191,11 @@ $(document).ready(function () {
         toggleFilter();
         toggleSort($('.sort:contains("Tempo")'));
 
-        $.getJSON('http://albertowd.com.br:27016/edition?nocache=' + cacheTimeout, function (data) {
-            const editions = data._items;
+        $.getJSON(getUrl() + '/edition?nocache=' + cacheTimeout, function (data) {
+            const editions = data._items.sort((a, b) => {
+                return a.edition - b.edition;
+            });
+            
             new Chart($('#chart-time')[0].getContext('2d'), {
                 type: 'line',
                 data: {
