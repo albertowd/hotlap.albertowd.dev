@@ -1182,7 +1182,7 @@
         "brand": "Honda",
         "car": "Civic SI",
         "edition": 4,
-        "name": "Bruno Closs",
+        "name": "Bruno Fraga",
         "time": "1:19.034",
         "video": null,
         "year": null
@@ -1477,9 +1477,9 @@
     },
     {
         "brand": "Subaru",
-        "car": "Impreza WRX",
+        "car": "Impreza WRX Sedan",
         "edition": 5,
-        "name": "Rafael Koller",
+        "name": "Rafael Gehrke",
         "time": "1:15.215",
         "video": null,
         "year": 2011
@@ -1566,13 +1566,13 @@
         "year": 2012
     },
     {
-        "brand": "Volkswagen",
-        "car": "Kadett",
+        "brand": "Chevrolet",
+        "car": "Kadett GLS 2.0 Turbo",
         "edition": 5,
         "name": "Jorge",
         "time": "1:19.221",
         "video": null,
-        "year": 1987
+        "year": 1998
     },
     {
         "brand": "Citroen",
@@ -1712,7 +1712,7 @@
     {
         "brand": "Toyota",
         "car": "Corolla XRS",
-        "edition": 4,
+        "edition": 5,
         "name": "Filipe",
         "time": "1:24.251",
         "video": null,
