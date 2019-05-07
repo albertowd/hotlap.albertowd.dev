@@ -19,10 +19,10 @@ const sorters = {
     name: function (a, b) {
         return a.name.localeCompare(b.name) * inverted_sort;
     },
-    time: function (a, b) {
+    time: function (a, b, invert = inverted_sort) {
         let a_time = strToMilli(a.time);
         let b_time = strToMilli(b.time);
-        return (a_time - b_time) * inverted_sort;
+        return (a_time - b_time) * invert;
     },
     year: function (a, b) {
         let a_year = a.year ? a.year : 0;
@@ -36,17 +36,14 @@ const sorters = {
  */
 function filterBestTimes() {
     let bests = {};
-    for (let index in times) {
-        let entry = times[index];
-        let key = entry.name + entry.brand + entry.car + entry.year;
-        let best = bests[key]
-        if (!best || 0 < sorters.time(entry, best)) {
-            bests[key] = index;
+    for (const entry of times) {
+        const key = entry.name + entry.brand + entry.car + entry.year;
+        const best = bests[key]
+        if (!best || 0 > sorters.time(entry, best, 1)) {
+            bests[key] = entry;
         }
     }
-    return times.filter(function (entry, index) {
-        return index == bests[entry.name + entry.brand + entry.car + entry.year];
-    });
+    return Object.values(bests);
 }
 
 function filter() {
@@ -88,7 +85,7 @@ function getVideosRef(entry) {
 
 function sort(elem) {
     let col = $(elem);
-    let sorted = $('#best').is(':checked') ? filterBestTimes() : times;
+    let sorted = $('#allLaps').is(':checked') ? times : filterBestTimes();
 
     inverted_sort = col.hasClass('inverted') ? -1 : 1;
     if (0 == col.text().indexOf('Ano')) {
@@ -181,15 +178,15 @@ function updateTable(sorted) {
  * Load the results.
  */
 $(document).ready(function () {
+    toggleFilter();
     $.getJSON(getUrl() + '/result', function (data) {
         times = data._items;
+        sort('.sorted');
         $('#brands').text([... new Set(times.map(entry => entry.brand))].length + ' Marcas');
         $('#cars').text([... new Set(times.map(entry => entry.car))].length + ' Carros');
         $('#drivers').text([... new Set(times.map(entry => entry.name))].length + ' Pilotos');
         $('#editions').text([... new Set(times.map(entry => entry.edition))].length + ' Edições');
         $('#entries').text(times.length + ' Inscrições');
-        toggleFilter();
-        toggleSort($('.sort:contains("Tempo")'));
 
         $.getJSON(getUrl() + '/edition', function (data) {
             const editions = data._items.sort((a, b) => {
