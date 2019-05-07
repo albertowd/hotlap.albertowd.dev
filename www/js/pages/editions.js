@@ -18,14 +18,14 @@ $(document).ready(function () {
                 const div = $('<div>').addClass('green mt-5 text-center').attr('id', 'edition-' + edition.edition);
                 div.append($('<h3>' + edition.edition + 'ª Edição - ' + edition.time + '</h3>'));
 
-                const imgDiv = $('<div>').addClass('col-12 col-md-6 mt-2');
-                const img = $('<img>').addClass('w-100').attr('alt', 'Foto da edição');
+                const imgDiv = $('<div>').addClass('col-12 col-md-6 mt-5');
+                const img = $('<img>').addClass('track w-100').attr('alt', 'Foto da edição');
                 img.attr('onerror', 'javascript:this.src="../img/editions/edition.png"');
                 img.attr('src', '../img/editions/' + edition.edition + '.jpg');
                 imgDiv.append(img);
 
-                const specDiv = $('<div>').addClass('col-12 col-md-6 mt-2 text-left');
-                const title = $('<h4>').text(edition.edition + 'º Edição');
+                const specDiv = $('<div>').addClass('col-12 col-md-6 mt-5 text-left');
+                const title = $('<h4>').addClass('green').text(edition.edition + 'º Edição');
                 const row = $('<div>').addClass('orange row text-center');
                 row.append($('<div class="col"><i class="' + (edition.clouds ? '' : 'grey ') + 'fas fa-cloud"></i></div>'));
                 row.append($('<div class="col">' + (edition.light ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>') + '</div>'));
