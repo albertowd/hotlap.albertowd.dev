@@ -6,6 +6,9 @@ SETTINGS = {
     'DOMAIN': {
         'edition': {
             'schema': {
+                'bugs': {
+                    'type': 'boolean',
+                },
                 'clouds': {
                     'type': 'boolean',
                 },

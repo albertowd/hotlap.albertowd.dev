@@ -1,5 +1,6 @@
 [
     {
+        "bugs": false,
         "clouds": true,
         "date": "2018-04-06",
         "edition": 1,
@@ -11,6 +12,7 @@
         "track": "VP 1500"
     },
     {
+        "bugs": false,
         "clouds": true,
         "date": "2018-06-16",
         "edition": 2,
@@ -22,6 +24,7 @@
         "track": "VP 1500"
     },
     {
+        "bugs": false,
         "clouds": false,
         "date": "2018-08-18",
         "edition": 3,
@@ -33,6 +36,7 @@
         "track": "VP 1500"
     },
     {
+        "bugs": false,
         "clouds": false,
         "date": "2019-02-23",
         "edition": 4,
@@ -41,6 +45,18 @@
         "snow": false,
         "temp-max": 35,
         "temp-min": 22,
+        "track": "VP 1500"
+    },
+    {
+        "bugs": true,
+        "clouds": true,
+        "date": "2019-05-04",
+        "edition": 5,
+        "light": false,
+        "rain": false,
+        "snow": false,
+        "temp-max": 26,
+        "temp-min": 21,
         "track": "VP 1500"
     }
 ]
