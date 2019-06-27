@@ -14,6 +14,8 @@
 
     <meta charset="utf-8">
     <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+    <meta http-equiv="Cache-Control" content="no-cache" />
+    <meta http-equiv="Pragma" content="no-cache" />
     <meta property="og:description" content="Classificação dos tempos dos Hotlaps do Velopark." />
     <meta property="og:image" content="http://albertowd.com.br/hotlap/img/facebook-meta-stands.jpg" />
     <meta property="og:locale" content="pt_BR" />
@@ -41,8 +43,8 @@
             </div>
             <div class="col-12 col-md-7 text-right">
                 <div class="form-check sort">
-                    <input class="form-check-input" id="best" onchange="sort('.sorted')" type="checkbox">
-                    <label class="form-check-label" for="best">Melhor por Piloto</label>
+                    <input class="form-check-input" id="allLaps" onchange="sort('.sorted')" type="checkbox">
+                    <label class="form-check-label" for="allLaps">Todas as Voltas</label>
                 </div>
             </div>
             <div class="col-12 d-block d-md-none sort" id="filter-toggler-mb" onclick="toggleFilter()">
@@ -74,6 +76,7 @@
                     <option value="2">2ª Edição</option>
                     <option value="3">3ª Edição</option>
                     <option value="4">4ª Edição</option>
+                    <option value="5">5ª Edição</option>
                 </select>
             </div>
             <div class="col-12 d-block d-md-none my-1">
@@ -88,7 +91,7 @@
             <div class="col-md-1 d-none d-md-block sort" onclick="toggleSort(this)">Ano</div>
             <div class="col-md-4 d-none d-md-block sort" onclick="toggleSort(this)">Piloto</div>
             <div class="col-10 d-md-none sort">Inscrição</div>
-            <div class="col-md-2 col-sm sort text-right" onclick="toggleSort(this)">Tempo</div>
+            <div class="col-md-2 col-sm sort sorted text-right" onclick="toggleSort(this)">Tempo<i class="fas fa-angle-up"></i></div>
             <div class="col-md-1 d-none d-md-block sort" onclick="toggleSort(this)">Edição</div>
         </div>
         <div id="content"></div>
@@ -140,5 +143,6 @@
 <link href="css/index.css" rel="stylesheet">
 <script src="js/index.js"></script>
 <script src="js/helpers/time.js"></script>
+<script src="js/helpers/url.js"></script>
 
 </html>
