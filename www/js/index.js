@@ -83,6 +83,10 @@ function getVideosRef(entry) {
     }
 }
 
+function getBrandLogo(brand) {
+    return $('<img alt="' + brand + '" class="logo" src="img/logos/' + brand + '.png">');
+}
+
 function sort(elem) {
     let col = $(elem);
     let sorted = $('#allLaps').is(':checked') ? times : filterBestTimes();
@@ -161,7 +165,7 @@ function updateTable(sorted) {
         let row = $('<div class="row">').addClass(index < 3 ? 'orange' : 'green');
 
         row.append($('<div class="col-md-1 col-2">').text((index + 1).toString()));
-        row.append($('<div class="col-md-1 d-none d-md-block">').text(entry.brand));
+        row.append($('<div class="col-md-1 d-none d-md-block">').html(getBrandLogo(entry.brand)));
         row.append($('<div class="col-md-2 d-none d-md-block">').text(entry.car ? entry.car : '-'));
         row.append($('<div class="col-md-1 d-none d-md-block">').text(entry.year ? entry.year : '-'));
         row.append($('<div class="col-md-4 d-none d-md-block">').html(entry.name + link + videos));
@@ -192,7 +196,7 @@ $(document).ready(function () {
             const editions = data._items.sort((a, b) => {
                 return a.edition - b.edition;
             });
-            
+
             new Chart($('#chart-time')[0].getContext('2d'), {
                 type: 'line',
                 data: {
