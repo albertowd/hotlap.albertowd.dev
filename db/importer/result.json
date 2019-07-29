@@ -1764,7 +1764,7 @@
         "year": 1989
     },
     {
-        "brand": "Hyunday",
+        "brand": "Hyundai",
         "car": null,
         "edition": 5,
         "name": "Gabriel",
@@ -2403,7 +2403,7 @@
         "year": null
     },
     {
-        "brand": "Hyunday",
+        "brand": "Hyundai",
         "car": "HB20",
         "edition": 7,
         "name": "Gabriel",
@@ -2421,7 +2421,7 @@
         "year": null
     },
     {
-        "brand": "Hyunday",
+        "brand": "Hyundai",
         "car": "i30 2.0",
         "edition": 7,
         "name": "Vinícius",
