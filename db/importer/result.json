@@ -2305,12 +2305,12 @@
     },
     {
         "brand": "Volkswagen",
-        "car": "Voyage",
+        "car": "Voyage 1.8",
         "edition": 7,
         "name": "Wesley",
         "time": "1:22.969",
         "video": "https://www.youtube.com/watch?v=RDH3q7qfLcw",
-        "year": null
+        "year": 1993
     },
     {
         "brand": "Subaru",
@@ -2395,12 +2395,12 @@
     },
     {
         "brand": "Chevrolet",
-        "car": "Corsa",
+        "car": "Corsa Wagon 1.6 8v",
         "edition": 7,
-        "name": "Germano",
+        "name": "Gerônimo Luz",
         "time": "1:24.234",
         "video": null,
-        "year": null
+        "year": 2000
     },
     {
         "brand": "Hyundai",
