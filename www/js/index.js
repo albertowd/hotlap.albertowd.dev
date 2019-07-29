@@ -50,7 +50,7 @@ function filter() {
     let filters = {
         brand: $('input[name="brand_filter"]').val(),
         car: $('input[name="car_filter"]').val(),
-        edition: $('select[name="edition_filter"]').val(),
+        edition: parseInt($('select[name="edition_filter"]').val()),
         name: $('input[name="name_filter"]').val(),
         year: $('input[name="year_filter"]').val()
     };
@@ -63,9 +63,9 @@ function filter() {
 
         valid &= filters.brand ? 0 <= entry.brand.toUpperCase().indexOf(filters.brand.toUpperCase()) : true;
         valid &= filters.car ? 0 <= (entry.car ? entry.car : '').toUpperCase().indexOf(filters.car.toUpperCase()) : true;
-        valid &= filters.edition ? 0 <= entry.edition.toString().toUpperCase().indexOf(filters.edition.toUpperCase()) : true;
+        valid &= filters.edition ? entry.edition == filters.edition : true;
         valid &= filters.name ? 0 <= entry.name.toUpperCase().indexOf(filters.name.toUpperCase()) : true;
-        valid &= filters.year ? 0 <= (entry.year ? entry.year.toString() : '').toUpperCase().indexOf(filters.year.toUpperCase()) : true;
+        valid &= filters.year ? (entry.year ? entry.year : 0) == filters.year : true;
 
         row.toggleClass('d-none', !valid);
     }
