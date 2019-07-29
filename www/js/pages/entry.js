@@ -27,7 +27,7 @@ function getVideosRef(entry) {
  * Load the results.
  */
 $(document).ready(function () {
-    let img = entry.name.toLowerCase() + ' ' + entry.brand.toLowerCase() + ' ' + entry.car.toLowerCase() + ' ' + entry.year;
+    let img = entry.name.toLowerCase().replace('/', '') + ' ' + entry.brand.toLowerCase() + ' ' + entry.car.toLowerCase() + ' ' + entry.year;
     $('#car').text(entry.brand + (entry.car ? ' ' + entry.car : '') + (entry.year ? ' ' + entry.year : ''));
     $('#car-img').attr('src', '../img/entries/' + img + '.jpg');
     $('#driver').text(entry.name);
