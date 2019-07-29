@@ -20,7 +20,7 @@ $(document).ready(function () {
 
                 const imgDiv = $('<div>').addClass('col-12 col-md-6 mt-5');
                 const img = $('<img>').addClass('track w-100').attr('alt', 'Foto da edição');
-                img.attr('onerror', 'javascript:this.src="../img/editions/edition.png"');
+                img.attr('onerror', 'javascript:this.src="../img/editions/edition.jpg"');
                 img.attr('src', '../img/editions/' + edition.edition + '.jpg');
                 imgDiv.append(img);
 
