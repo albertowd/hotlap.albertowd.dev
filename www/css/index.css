@@ -38,6 +38,10 @@ a:hover {
     font-weight: bold;
 }
 
+.logo {
+    max-width: 24px;
+}
+
 .orange {
     color: #f67e00;
 }
