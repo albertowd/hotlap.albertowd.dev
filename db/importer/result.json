@@ -1594,7 +1594,7 @@
     },
     {
         "brand": "Acura",
-        "car": null,
+        "car": "Integra",
         "edition": 5,
         "name": "Tiago",
         "time": "1:19.559",
@@ -1765,12 +1765,12 @@
     },
     {
         "brand": "Hyundai",
-        "car": null,
+        "car": "HB20",
         "edition": 5,
         "name": "Gabriel",
         "time": "1:26.820",
         "video": null,
-        "year": null
+        "year": 2013
     },
     {
         "brand": "Ford",
@@ -1963,12 +1963,12 @@
     },
     {
         "brand": "Ford",
-        "car": "Ka",
+        "car": "Ka Sport",
         "edition": 6,
         "name": "Julio Cesar",
         "time": "1:23.164",
         "video": null,
-        "year": null
+        "year": 2012
     },
     {
         "brand": "Dodge",
@@ -2037,7 +2037,7 @@
         "brand": "Chevrolet",
         "car": "Chevette",
         "edition": 6,
-        "name": "Tharlis",
+        "name": "Thalis",
         "time": "1:24.932",
         "video": null,
         "year": null
@@ -2482,5 +2482,374 @@
         "time": "1:38.426",
         "video": null,
         "year": 1986
+    },
+    {
+        "brand": "BMW",
+        "car": "130i",
+        "edition": 8,
+        "name": "Ian Duncan Stalker",
+        "time": "1:12.125",
+        "video": null,
+        "year": 2006
+    },
+    {
+        "brand": "Nissan",
+        "car": "Skyline GT-R33",
+        "edition": 8,
+        "name": "Guilherme Viecelli Perizzollo",
+        "time": "1:13.493",
+        "video": null,
+        "year": null
+    },
+    {
+        "brand": "Subaru",
+        "car": "Impreza WRX",
+        "edition": 8,
+        "name": "Rafael Koller",
+        "time": "1:14.974",
+        "video": null,
+        "year": 2011
+    },
+    {
+        "brand": "Audi",
+        "car": "A3 Sport 2.0",
+        "edition": 5,
+        "name": "Alfredo",
+        "time": "1:15.465",
+        "video": null,
+        "year": 2012
+    },
+    {
+        "brand": "Subaru",
+        "car": "Impreza WRX",
+        "edition": 8,
+        "name": "Rafael Gehrke",
+        "time": "1:16.538",
+        "video": null,
+        "year": 2007
+    },
+    {
+        "brand": "Renault",
+        "car": "Sandero RS",
+        "edition": 8,
+        "name": "Felipe",
+        "time": "1:17.016",
+        "video": null,
+        "year": null
+    },
+    {
+        "brand": "BMW",
+        "car": "116i",
+        "edition": 8,
+        "name": "Leandro Vanz de Andrade",
+        "time": "1:17.117",
+        "video": null,
+        "year": 2012
+    },
+    {
+        "brand": "Ford",
+        "car": "Escort RS 16V",
+        "edition": 8,
+        "name": "Lucas Matheus Lessa da Silva",
+        "time": "1:17.439",
+        "video": null,
+        "year": 1998
+    },
+    {
+        "brand": "BMW",
+        "car": "125i",
+        "edition": 8,
+        "name": "",
+        "time": "1:18.049",
+        "video": null,
+        "year": 2014
+    },
+    {
+        "brand": "Ford",
+        "car": "New Fiesta",
+        "edition": 8,
+        "name": "Giovani Polesso",
+        "time": "1:18.118",
+        "video": null,
+        "year": 2015
+    },
+    {
+        "brand": "Volkswagen",
+        "car": "Up! TSI",
+        "edition": 8,
+        "name": "Nicolas",
+        "time": "1:18.291",
+        "video": null,
+        "year": 2017
+    },
+    {
+        "brand": "Volkswagen",
+        "car": "Golf TSI",
+        "edition": 8,
+        "name": "Jean",
+        "time": "1:18.349",
+        "video": null,
+        "year": 2015
+    },
+    {
+        "brand": "Volkswagen",
+        "car": "Golf",
+        "edition": 8,
+        "name": "Diego",
+        "time": "1:18.422",
+        "video": null,
+        "year": null
+    },
+    {
+        "brand": "Subaru",
+        "car": null,
+        "edition": 8,
+        "name": "Diego",
+        "time": "1:19.058",
+        "video": null,
+        "year": 2012
+    },
+    {
+        "brand": "Volkswagen",
+        "car": "Jetta TSI",
+        "edition": 8,
+        "name": "Fábio",
+        "time": "1:19.788",
+        "video": null,
+        "year": 2011
+    },
+    {
+        "brand": "BMW",
+        "car": "E36 328i Coupé",
+        "edition": 8,
+        "name": "Rodrigo Sabat",
+        "time": "1:19.820",
+        "video": null,
+        "year": 1996
+    },
+    {
+        "brand": "Chevrolet",
+        "car": "Chevette",
+        "edition": 8,
+        "name": "Bruno Samel Bissoni",
+        "time": "1:20.061",
+        "video": null,
+        "year": 1980
+    },
+    {
+        "brand": "Chevrolet",
+        "car": "Ipanema",
+        "edition": 8,
+        "name": "Vinícius de Souza Rabelo",
+        "time": "1:20.141",
+        "video": null,
+        "year": 1993
+    },
+    {
+        "brand": "Renault",
+        "car": "Clio 1.0",
+        "edition": 8,
+        "name": "Silvio Stahlhofer Filho",
+        "time": "1:20.994",
+        "video": null,
+        "year": 2012
+    },
+    {
+        "brand": "Ford",
+        "car": "Focus",
+        "edition": 8,
+        "name": "Vinícius",
+        "time": "1:21.087",
+        "video": null,
+        "year": 2012
+    },
+    {
+        "brand": "Ford",
+        "car": "Ka Sport",
+        "edition": 8,
+        "name": "Julio Cesar",
+        "time": "1:21.440",
+        "video": null,
+        "year": 2012
+    },
+    {
+        "brand": "Ford",
+        "car": "Fiesta 1.6",
+        "edition": 8,
+        "name": "Tales",
+        "time": "1:21.568",
+        "video": null,
+        "year": null
+    },
+    {
+        "brand": "Volkswagen",
+        "car": "Golf GL",
+        "edition": 8,
+        "name": "Arthur",
+        "time": "1:21.905",
+        "video": null,
+        "year": 1995
+    },
+    {
+        "brand": "Ford",
+        "car": "Ka XR",
+        "edition": 8,
+        "name": "Bruno",
+        "time": "1:21.940",
+        "video": null,
+        "year": 2006
+    },
+    {
+        "brand": "Subaru",
+        "car": null,
+        "edition": 8,
+        "name": "Marcelo Colla",
+        "time": "1:22.080",
+        "video": null,
+        "year": null
+    },
+    {
+        "brand": "Volkswagen",
+        "car": "Passat TS",
+        "edition": 8,
+        "name": "Enírio",
+        "time": "1:22.361",
+        "video": null,
+        "year": 1978
+    },
+    {
+        "brand": "Fiat",
+        "car": "500",
+        "edition": 8,
+        "name": "Cristian",
+        "time": "1:22.403",
+        "video": null,
+        "year": null
+    },
+    {
+        "brand": "Acura",
+        "car": "Integra",
+        "edition": 8,
+        "name": "Tiago",
+        "time": "1:22.605",
+        "video": null,
+        "year": null
+    },
+    {
+        "brand": "Mitsubishi",
+        "car": "Lancer",
+        "edition": 5,
+        "name": "Darlan",
+        "time": "1:23.585",
+        "video": null,
+        "year": 2013
+    },
+    {
+        "brand": "Hyundai",
+        "car": "HB20",
+        "edition": 8,
+        "name": "Gabriel",
+        "time": "1:23.972",
+        "video": null,
+        "year": 2013
+    },
+    {
+        "brand": "Subaru",
+        "car": "Outback",
+        "edition": 8,
+        "name": "Gabriel",
+        "time": "1:24.104",
+        "video": null,
+        "year": 2013
+    },
+    {
+        "brand": "Toyota",
+        "car": "Corolla XRS",
+        "edition": 8,
+        "name": "Filipe",
+        "time": "1:24.577",
+        "video": null,
+        "year": 2013
+    },
+    {
+        "brand": "Fiat",
+        "car": "Punto T-Jet",
+        "edition": 8,
+        "name": "Marco",
+        "time": "1:24.828",
+        "video": null,
+        "year": null
+    },
+    {
+        "brand": "Chevrolet",
+        "car": "Corsa Wagon 1.6 8v",
+        "edition": 8,
+        "name": "Gerônimo Luz",
+        "time": "1:25.155",
+        "video": null,
+        "year": 2000
+    },
+    {
+        "brand": "Volkswagen",
+        "car": "Gol",
+        "edition": 8,
+        "name": "Genaro Buggy",
+        "time": "1:25.799",
+        "video": null,
+        "year": null
+    },
+    {
+        "brand": "Volkswagen",
+        "car": "Gol",
+        "edition": 8,
+        "name": "Guilherme",
+        "time": "1:26.192",
+        "video": null,
+        "year": null
+    },
+    {
+        "brand": "Volvo",
+        "car": null,
+        "edition": 8,
+        "name": "",
+        "time": "1:27.040",
+        "video": null,
+        "year": null
+    },
+    {
+        "brand": "BMW",
+        "car": "E36 328i",
+        "edition": 8,
+        "name": "Joel",
+        "time": "1:27.191",
+        "video": null,
+        "year": null
+    },
+    {
+        "brand": "Citroen",
+        "car": "DS3",
+        "edition": 8,
+        "name": "Guilherme",
+        "time": "1:27.353",
+        "video": null,
+        "year": null
+    },
+    {
+        "brand": "Subaru",
+        "car": "Forester XT",
+        "edition": 8,
+        "name": "Fábio",
+        "time": "1:27.572",
+        "video": null,
+        "year": null
+    },
+    {
+        "brand": "Mini",
+        "car": "Cooper S",
+        "edition": 8,
+        "name": "Diego",
+        "time": "1:27.851",
+        "video": null,
+        "year": null
     }
 ]
