@@ -82,5 +82,17 @@
         "temp-max": 27,
         "temp-min": 11,
         "track": "VP 1500"
+    },
+    {
+        "bugs": false,
+        "clouds": true,
+        "date": "2019-10-12",
+        "edition": 7,
+        "light": false,
+        "rain": false,
+        "snow": false,
+        "temp-max": 39,
+        "temp-min": 20,
+        "track": "VP 1500"
     }
 ]
