@@ -15,9 +15,6 @@ $(document).ready(function () {
             for (const edition of editions) {
                 const insc = entries.reduce((total, entry) => total += (entry.edition == edition.edition ? 1 : 0), 0);
 
-                const div = $('<div>').addClass('green mt-5 text-center').attr('id', 'edition-' + edition.edition);
-                div.append($('<h3>' + edition.edition + 'ª Edição - ' + edition.time + '</h3>'));
-
                 const imgDiv = $('<div>').addClass('col-12 col-md-6 mt-5');
                 const img = $('<img>').addClass('track w-100').attr('alt', 'Foto da edição');
                 img.attr('onerror', 'javascript:this.src="../img/editions/edition.jpg"');
@@ -25,7 +22,7 @@ $(document).ready(function () {
                 imgDiv.append(img);
 
                 const specDiv = $('<div>').addClass('col-12 col-md-6 mt-5 text-left');
-                const title = $('<h4>').addClass('green').text(edition.edition + 'º Edição');
+                const title = $('<h4>').addClass('green').text(edition.edition + 'º Edição ' + edition.date);
                 const row = $('<div>').addClass('orange row text-center');
                 row.append($('<div class="col"><i class="' + (edition.clouds ? '' : 'grey ') + 'fas fa-cloud"></i></div>'));
                 row.append($('<div class="col">' + (edition.light ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>') + '</div>'));
