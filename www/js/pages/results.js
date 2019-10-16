@@ -20,19 +20,11 @@ $(document).ready(function () {
 
         const resDiv = $('#results').empty();
         for(const edition of editions) {
-            console.log(edition);
-            const files = resultMap[edition.edition];
-
-            const edDiv = $('<div>').addClass('row');
-            edDiv.append($('<h4>').addClass(' col-12 col-md-6 mt-5 green').html(edition.edition + 'º Edição</br>' + edition.date));
-
-            const filesDiv = $('<div>').addClass('col-12 col-md-6 mt-5');
-            for(const file of files) {
+            resDiv.append($('<h4>').addClass('green my-4').html(edition.date + ' - ' + edition.edition + 'º Edição'));
+            for(const file of resultMap[edition.edition]) {
                 const icon = 0 < file.indexOf('.pdf') ? '../img/ext/pdf.png' : '../img/ext/jpg.png';
-                filesDiv.append($('<a>').attr('href', '../results/' + file).attr('title', file).append($('<img>').addClass('m-5').attr('src', icon)));
+                resDiv.append($('<a>').attr('href', '../results/' + file).attr('title', file).append($('<img>').addClass('mx-2').attr('src', icon)).append(file + '</br>'));
             }
-
-            resDiv.append(edDiv.append(filesDiv));
         }
     });
 });

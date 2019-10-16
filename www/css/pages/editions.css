@@ -8,6 +8,10 @@ a:hover {
     text-decoration: none !important;
 }
 
+.active {
+    font-weight: bold;
+}
+
 .bg-green {
     background-color: #1fcbb1;
 }
