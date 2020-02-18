@@ -42,7 +42,7 @@ $(document).ready(function () {
           weather += ' <i class="' + (edition.rain ? '' : 'grey ') + 'fas fa-tint"></i>';
           weather += ' <i class="' + (edition.snow ? '' : 'grey ') + 'fas fa-snowflake"></i>';
           const bug = edition.bugs ? ' <img src="../img/icons/mosquito.png"></img>' : '';
-          row.append($('<h4 class="orange">' + weather + bug + '\t(' + edition['temp-min'] + ' - ' + edition['temp-max'] + 'Cº)</h4>'));
+          row.append($('<h4 class="orange">' + weather + bug + '\t(' + edition['tempMin'] + ' - ' + edition['tempMax'] + 'Cº)</h4>'));
 
           if (0 < entry.video.indexOf('youtube')) {
             const wrapper = $('<div>').addClass('yt-video');
