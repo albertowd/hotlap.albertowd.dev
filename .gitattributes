@@ -1,1 +1,14 @@
-*.* - all files
+*.* eol=lf
+
+*.bat eol=crlf
+*.dll binary
+*.eot binary
+*.exe binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
+*.png binary
+*.psd binary
+*.ttf binary
+*.woff binary
+*.woff2 binary
