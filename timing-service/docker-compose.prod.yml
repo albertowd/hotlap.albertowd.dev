@@ -13,6 +13,7 @@ services:
 
   timing-service:
     build: ./
+    container_name: timing-service
     depends_on:
       - mongo
     environment:
