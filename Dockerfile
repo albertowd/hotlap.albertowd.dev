@@ -1,5 +1,5 @@
-FROM httpd:alpine
+FROM nginx:alpine
 
-EXPOSE 80
+EXPOSE 8081
 
-COPY www/ /usr/local/apache2/htdocs/
+COPY www/ /usr/share/nginx/html/
