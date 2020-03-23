@@ -10,7 +10,7 @@ services:
     image: hotlap
     ports:
       - 8081:80
-      - 27016:27016
+      - 8083:27016
     restart: always
 
   mongo:
