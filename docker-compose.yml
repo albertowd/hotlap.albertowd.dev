@@ -17,7 +17,7 @@ services:
     depends_on:
       - mongo
     environment:
-      DEBUG: 'true'
+      # DEBUG: 'true'
       SPRING_DATA_MONGODB_HOST: mongo
     image: timing-service
     ports:
