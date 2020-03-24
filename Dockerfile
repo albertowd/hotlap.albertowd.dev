@@ -1,5 +1,7 @@
-FROM httpd:alpine
+FROM nginx:alpine
 
-EXPOSE 80
+EXPOSE 8081 27016
 
-COPY www/ /usr/local/apache2/htdocs/
+COPY conf.d/default.conf /etc/nginx/conf.d/default.conf
+
+COPY www/ /usr/share/nginx/html/
