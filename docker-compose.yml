@@ -1,14 +1,26 @@
 version: '3'
 
 services:
+  hotlap:
+    build: .
+    container_name: hotlap
+    depends_on:
+      - timing-service
+    hostname: hotlap
+    image: hotlap
+    ports:
+      - 8081:80
+      - 8083:27016
+    restart: always
+
   mongo:
     container_name: mongo
     environment:
       MONGO_INITDB_ROOT_USERNAME: admin
       MONGO_INITDB_ROOT_PASSWORD: admin
     image: mongo
-    ports:
-      - 27017:27017
+    # ports:
+    #   - 27017:27017
     restart: always
   
   timing-service:
@@ -17,8 +29,8 @@ services:
     depends_on:
       - mongo
     environment:
-      DEBUG: 'true'
       SPRING_DATA_MONGODB_HOST: mongo
     image: timing-service
-    ports:
-      - 27016:27016
+    # ports:
+    #   - 27016:27016
+    restart: always
