@@ -1,36 +1,13 @@
-version: '3'
+version: "3"
 
 services:
-  hotlap:
-    build: .
-    container_name: hotlap
-    depends_on:
-      - timing-service
-    hostname: hotlap
-    image: hotlap
+  hotlap.albertowd.dev:
+    container_name: hotlap.albertowd.dev
+    hostname: hotlap.albertowd.dev
+    image: nginx
     ports:
-      - 8081:80
-      - 8083:27016
+      - 81:80
     restart: always
-
-  mongo:
-    container_name: mongo
-    environment:
-      MONGO_INITDB_ROOT_USERNAME: admin
-      MONGO_INITDB_ROOT_PASSWORD: admin
-    image: mongo
-    # ports:
-    #   - 27017:27017
-    restart: always
-  
-  timing-service:
-    build: ./timing-service/
-    container_name: timing-service
-    depends_on:
-      - mongo
-    environment:
-      SPRING_DATA_MONGODB_HOST: mongo
-    image: timing-service
-    # ports:
-    #   - 27016:27016
-    restart: always
+    volumes:
+      - D:\Projects\hotlap\etc\nginx\sites-available\hotlap.albertowd.dev.dev.conf:/etc/nginx/conf.d/default.conf
+      - D:\Projects\hotlap\var\www\hotlap.albertowd.dev:/var/www/hotlap.albertowd.dev
