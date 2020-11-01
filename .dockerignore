@@ -1,7 +1,7 @@
-img
-timing-service
+resources/
+apps/
 
 .gitattributes
 deploy.bat
-docker-compose.yeml
+docker-compose.dev.yml
 Dockerfile

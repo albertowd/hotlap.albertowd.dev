@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-170779851-1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'UA-170779851-1');
+    </script>
+
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+    <meta http-equiv="Cache-Control" content="no-cache" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta property="og:description" content="Informações sobre as entradas e tempos de um piloto." />
+    <meta property="og:image" content="https://hotlap.albertowd.dev/img/meta/entry.jpg" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Tempos de Piloto do Hotlap" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://hotlap.albertowd.dev/pages/entry.html" />
+    <link rel="icon" sizes="32x32" href="../img/favicon-32x32.png" type="image/png">
+    <title>Hotlap Velopark - Piloto</title>
+</head>
+
+<body class="bg-vp-dark text-light">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <a class="navbar-brand" href="#"><img alt="Velopark logo." height="32px" src="../img/favicon-32x32.png" width="32px"></img></a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav mr-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="../index.html">Classificação</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="../pages/editions.html">Edições</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="../pages/track.html">Pista</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="../pages/results.html">Resultados</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="../pages/about.html">Sobre</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    <header class="header">
+        <div class="bg-orange container p-1 text-center title">
+            <h2>HOT<span class="bg-green orange">LAP</span></h2>
+            <h1 class="green">VELOPARK</h1>
+        </div>
+    </header>
+    <div class="orange container mt-5 text-center">
+        <h2 id="driver">Piloto</h2>
+    </div>
+    <div class="container">
+        <div class="row">
+            <div class="col-12 col-md-6 mt-2">
+                <img alt="Foto do carro." class="w-100" id="car-img"
+                    onerror="javascript:this.src='../img/entries/car.png'" src="../img/entries/car.png"></img>
+            </div>
+            <div class="col-12 col-md-6 mt-2 text-left">
+                <h5>Edições: <span id="editions">-</span></h5>
+                <h5>Carro: <span id="car">-</span></h5>
+                <h5>Melhor Tempo: <span id="best">-</span></h5>
+                <h5><a class="d-none" href="" id="videos">Vídeos <i class="fas fa-film"></i></a></h5>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col mt-2 text-center">
+                <canvas class="w-100" id="chart" style="height: 304px"></canvas>
+            </div>
+        </div>
+    </div>
+    <footer class="footer text-center">
+        <div class="vp-footer w-100">
+            <img alt="Velopark" class="position-absolute" src="../img/logo_velopark.png" title="Velopark">
+        </div>
+        <div class="bg-orange container-fluid vp-footer">
+            <div class="align-items-center h-100 row">
+                <div class="col-6">
+                    <a href="https://www.facebook.com/Velopark/"> <i class="fab fa-facebook-square"></i></a>
+                    <a href="https://www.instagram.com/velopark/"> <i class="fab fa-instagram"></i></a>
+                    <a href="https://www.twitter.com/velopark"> <i class="fab fa-twitter"></i></a>
+                    <div class="d-inline"> /VELOPARK</div>
+                </div>
+                <div class="col-6">
+                    <a href="https://www.velopark.com.br">www.velopark.com.br</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+
+
+<script src="../js/jquery-3.5.1.min.js"></script>
+<script src="../js/bootstrap-4.5.3/bootstrap.bundle.min.js"></script>
+<script src="../js/chartjs-2.9.4.bundle.min.js" async></script>
+<script src="../js/lazysizes-5.2.2.min.js" async></script>
+
+<script src="../js/helpers/time.js"></script>
+<script src="../js/pages/entry.js"></script>
+
+<link href="../css/pages/entry.css" rel="stylesheet">
+<link href="../css/bootstrap-4.5.3/bootstrap.min.css" rel="stylesheet">
+<link href="../css/fontawesome-5.15.1.min.css" rel="stylesheet">
+
+</html>
