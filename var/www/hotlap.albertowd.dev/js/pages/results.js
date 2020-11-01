@@ -9,6 +9,7 @@ const resultMap = {
   8: ['Hotlap Velopark - 8ª Edição.pdf', 'Hotlap Velopark - 8ª Edição - Volta a Volta.pdf'],
   9: ['Hotlap Velopark - 9ª Edição.pdf', 'Hotlap Velopark - 9ª Edição - Volta a Volta.pdf'],
   10: ['Hotlap Velopark - 10ª Edição.pdf', 'Hotlap Velopark - 10ª Edição - Volta a Volta.pdf'],
+  11: ['Hotlap Velopark - 11ª Edição.pdf', 'Hotlap Velopark - 11ª Edição - Volta a Volta.pdf'],
 };
 
 /**
@@ -22,10 +23,10 @@ $(document).ready(function () {
 
     const resDiv = $('#results').empty();
     for (const edition of editions) {
-      resDiv.append($('<h4>').addClass('green my-4').html(toDate(edition.date) + ' - ' + edition.edition + 'º Edição'));
+      resDiv.append($('<h3>').addClass('green my-4').html(toDate(edition.date) + ' - ' + edition.edition + 'º Edição'));
       for (const file of resultMap[edition.edition]) {
         const icon = 0 < file.indexOf('.pdf') ? '../img/ext/pdf.png' : '../img/ext/jpg.png';
-        resDiv.append($('<a>').attr('href', '../results/' + file).attr('title', file).append($('<img>').addClass('mx-2').attr('src', icon)).append(file + '</br>'));
+        resDiv.append($('<a>').attr('href', '../results/' + file).attr('title', file).append($('<img>').addClass('mx-2').attr('alt', 'File download.').attr('src', icon)).append(file + '</br>'));
       }
     }
   });

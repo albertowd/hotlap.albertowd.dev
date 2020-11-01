@@ -41,12 +41,12 @@ $(document).ready(function () {
           weather += edition.light ? ' <i class="fas fa-sun"></i>' : ' <i class="fas fa-moon"></i>';
           weather += ' <i class="' + (edition.rain ? '' : 'grey ') + 'fas fa-tint"></i>';
           weather += ' <i class="' + (edition.snow ? '' : 'grey ') + 'fas fa-snowflake"></i>';
-          const bug = edition.bugs ? ' <img src="../img/icons/mosquito.png"></img>' : '';
+          const bug = edition.bugs ? ' <img alt="Mosquitos." src="../img/icons/mosquito.png"></img>' : '';
           row.append($('<h4 class="orange">' + weather + bug + '\t(' + edition['tempMin'] + ' - ' + edition['tempMax'] + 'Cº)</h4>'));
 
           if (0 < entry.video.indexOf('youtube')) {
             const wrapper = $('<div>').addClass('yt-video');
-            const video = $('<iframe>').attr('frameborder', '0').attr('height', '480').attr('type', 'text').attr('width', '853');
+            const video = $('<iframe>').attr('frameborder', '0').attr('title', 'Vídeo do hotlap.').attr('height', '480').attr('type', 'text').attr('width', '853');
             const url = 'https://www.youtube.com/embed/' + entry.video.substring(entry.video.indexOf('v=') + 2);
             video.attr('src', url + '?autoplay=0&origin=https://hotlap.albertowd.dev/');
             row.append(wrapper.append(video));

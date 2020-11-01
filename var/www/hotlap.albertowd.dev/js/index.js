@@ -84,7 +84,7 @@ function getVideosRef(entry) {
 }
 
 function getBrandLogo(brand) {
-  return $('<img alt="' + brand + '" class="logo" src="img/logos/' + brand + '.png">');
+  return $('<img alt="' + brand + '" class="lazyload logo" data-src="img/logos/' + brand + '.png">');
 }
 
 function sort(elem) {
@@ -373,6 +373,7 @@ $(document).ready(function () {
                 position: 'left',
                 ticks: {
                   fontColor: '#f67e00',
+                  min: 0,
                 },
                 type: 'linear'
               },
@@ -385,6 +386,7 @@ $(document).ready(function () {
                 position: 'right',
                 ticks: {
                   fontColor: '#1fcbb1',
+                  min: 0,
                 },
                 type: 'linear'
               }
