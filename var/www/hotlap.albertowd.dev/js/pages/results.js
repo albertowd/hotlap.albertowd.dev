@@ -10,7 +10,7 @@ const resultMap = {
   9: ['Hotlap Velopark - 9ª Edição.pdf', 'Hotlap Velopark - 9ª Edição - Volta a Volta.pdf'],
   10: ['Hotlap Velopark - 10ª Edição.pdf', 'Hotlap Velopark - 10ª Edição - Volta a Volta.pdf'],
   11: ['Hotlap Velopark - 11ª Edição.pdf', 'Hotlap Velopark - 11ª Edição - Volta a Volta.pdf'],
-  11: ['Hotlap Velopark - 12ª Edição.pdf', 'Hotlap Velopark - 12ª Edição - Volta a Volta.pdf'],
+  12: ['Hotlap Velopark - 12ª Edição.pdf', 'Hotlap Velopark - 12ª Edição - Volta a Volta.pdf'],
 };
 
 /**
