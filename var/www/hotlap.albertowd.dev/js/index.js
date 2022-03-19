@@ -72,12 +72,12 @@ function filter() {
 }
 
 function getEntryRef(entry) {
-  return ' <a href="' + encodeURI('pages/entry.html?brand=' + entry.brand + '&car=' + entry.car + '&name=' + entry.name + '&year=' + entry.year) + '"><i class="fas fa-chart-line"></i></a>';
+  return ' <a href="' + encodeURI('pages/entry.html?brand=' + entry.brand + '&car=' + entry.car + '&name=' + entry.name + '&year=' + entry.year) + '"><i class="fa-solid fa-chart-line"></i></a>';
 }
 
 function getVideosRef(entry) {
   if (entry.video) {
-    return ' <a href="' + encodeURI('pages/videos.html?brand=' + entry.brand + '&car=' + entry.car + '&name=' + entry.name + '&year=' + entry.year) + '"><i class="fas fa-film"></i></a>';
+    return ' <a href="' + encodeURI('pages/videos.html?brand=' + entry.brand + '&car=' + entry.car + '&name=' + entry.name + '&year=' + entry.year) + '"><i class="fa-solid fa-film"></i></a>';
   } else {
     return '';
   }
@@ -117,9 +117,9 @@ function toggleFilter() {
       toggler = $('#filter-toggler-mb');
     }
     if ($('#filter-row').is(':visible')) {
-      toggler.html(toggler.html().replace('down', 'up'));
+      toggler.html(toggler.html().replace('plus', 'minus'));
     } else {
-      toggler.html(toggler.html().replace('up', 'down'));
+      toggler.html(toggler.html().replace('minus', 'plus'));
       $('input:text').val('');
       $('select').val('');
       filter();
@@ -143,7 +143,7 @@ function toggleSort(elem, toggle_inverted = true) {
   for (let col2 of cols) {
     col2 = $(col2);
     if (col2.hasClass('sorted')) {
-      col2.html(col2.text() + ' ' + (col2.hasClass('inverted') ? '<i class="fas fa-angle-down"></i>' : '<i class="fas fa-angle-up"></i>'));
+      col2.html(col2.text() + ' ' + (col2.hasClass('inverted') ? ' <i class="fa-solid fa-angle-down"></i>' : ' <i class="fa-solid fa-angle-up"></i></i>'));
     } else {
       col2.html(col2.text());
     }
@@ -170,7 +170,7 @@ function updateTable(sorted) {
     row.append($('<div class="col-md-1 d-none d-md-block">').text(entry.year ? entry.year : '-'));
     row.append($('<div class="col-md-4 d-none d-md-block">').html(entry.name + link + videos));
     row.append($('<div class="col-10 d-md-none">').html(mb + link + videos));
-    row.append($('<div class="col-md-2 text-right">').text(entry.time ? entry.time : '-'));
+    row.append($('<div class="col-md-2 text-end">').text(entry.time ? entry.time : '-'));
     row.append($('<div class="col-md-1 d-none d-md-block">').html(editionHref));
 
     row.data('entry', entry);
