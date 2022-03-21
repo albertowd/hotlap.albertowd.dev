@@ -20,18 +20,18 @@ function getTimes(entries) {
 }
 
 function getVideosRef(entry) {
-  return encodeURI('videos.html?brand=' + entry.brand + '&car=' + entry.car + '&name=' + entry.name + '&year=' + entry.year);
+  return encodeURI(`videos.html?brand=${entry.brand}&car=${entry.car}&name=${entry.name}&year=${entry.year}`);
 }
 
 /**
  * Load the results.
  */
 $(document).ready(function () {
-  let img = entry.name.toLowerCase().replace('/', '') + ' ' + entry.brand.toLowerCase() + ' ' + entry.car.toLowerCase() + ' ' + entry.year;
+  let img = `${entry.name.toLowerCase().replace('/', '')} ${entry.brand.toLowerCase()} ${entry.car.toLowerCase()} ${entry.year}`;
   $('#brand').text(entry.brand || '-');
   $('#car').text(entry.car || '-');
   $('#year').text(entry.year || '-');
-  $('#car-img').attr('src', '../img/entries/' + img + '.jpg');
+  $('#car-img').attr('src', `../img/entries/${img}.jpg`);
   $('#driver').text(entry.name);
 
   $.getJSON('/results/results.json', function (results) {
@@ -40,7 +40,7 @@ $(document).ready(function () {
 
     $('#videos').toggleClass('d-none', !entries.reduce(function (hasVideo, entry) { return hasVideo || null != entry.video }, false)).attr('href', getVideosRef(entry));
     $('#best').text(milliToStr(times.reduce(function (accumulator, entryTime) { return accumulator < entryTime ? accumulator : entryTime; }, 9999999)));
-    $('#editions').text(entries.map(function (entry) { return entry.edition + 'ª'; }).join(', '));
+    $('#editions').text(entries.map(function (entry) { return `${entry.edition}ª`; }).join(', '));
 
     $.getJSON('/results/editions.json', function (dbEditions) {
       const editions = dbEditions.sort((a, b) => {
@@ -73,7 +73,7 @@ $(document).ready(function () {
               yAxisID: 'yaxis2'
             }
           ],
-          labels: (1 < times.length ? [] : ['']).concat(entries.map(function (entry) { return entry.edition + 'ª Edição'; })).concat((1 < times.length ? [] : [''])),
+          labels: (1 < times.length ? [] : ['']).concat(entries.map(function (entry) { return `${entry.edition}ª Edição`; })).concat((1 < times.length ? [] : [''])),
         },
         options: {
           responsive: true,
@@ -121,7 +121,7 @@ $(document).ready(function () {
                 position: 'right',
                 ticks: {
                   callback: function (value, index, values) {
-                    return value + 'ºC';
+                    return `${value}ºC`;
                   },
                   fontColor: '#1fcbb1',
                   stepSize: 5,
@@ -138,7 +138,7 @@ $(document).ready(function () {
             callbacks: {
               beforeBody: function (items, data) {
                 const edition = editions.find(function (edition) { return (items[0].index + 1) == edition.edition; });
-                return 'Data: ' + toDate(edition.date);
+                return `Data: ${toDate(edition.date)}`;
               },
               label: function (item, data) {
                 const dataset = data.datasets[item.datasetIndex];
@@ -146,8 +146,7 @@ $(document).ready(function () {
                   return dataset.label + ': ' + milliToStr(dataset.data[item.index]);
                 } else {
                   const edition = editions.find(function (edition) { return (item.index + 1) == edition.edition });
-                  const temp = edition['tempMin'] + '-' + edition['tempMax'];
-                  return 'Temperatura: ' + temp + 'ºC';
+                  return `Temperatura: ${edition['tempMin']}-${edition['tempMax']}ºC`;
                 }
               }
             },

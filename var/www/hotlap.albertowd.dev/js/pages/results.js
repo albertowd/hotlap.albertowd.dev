@@ -26,11 +26,12 @@ $(document).ready(function () {
 
     const resDiv = $('#results').empty();
     for (const edition of editions) {
-      resDiv.append($('<h3>').addClass('green my-4').html(toDate(edition.date) + ' - ' + edition.edition + 'ª Edição'));
+      resDiv.append($('<h3>').addClass('green my-4').html(`${toDate(edition.date)} - ${edition.edition}ª Edição`));
       if (resultMap[edition.edition]) {
         for (const file of resultMap[edition.edition]) {
           const icon = 0 < file.indexOf('.pdf') ? '../img/ext/pdf.png' : '../img/ext/jpg.png';
-          resDiv.append($('<a>').attr('href', '../results/' + file).attr('title', file).append($('<img>').addClass('mx-2').attr('alt', 'File download.').attr('src', icon)).append(file + '</br>'));
+          resDiv.append($(`<a class="result" href="../results/${file} title="${file}>
+            <img alt="File download" class="mx-2" height="24px" src=${icon} width="24px"></img> ${file}</br>`));
         }
       }
     }

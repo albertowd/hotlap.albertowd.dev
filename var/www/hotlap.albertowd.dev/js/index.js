@@ -9,8 +9,8 @@ const sorters = {
     return a.brand.localeCompare(b.brand) * inverted_sort;
   },
   car: function (a, b) {
-    let a_car = a.car ? a.car : '';
-    let b_car = b.car ? b.car : '';
+    let a_car = a.car || '';
+    let b_car = b.car || '';
     return a_car.localeCompare(b_car) * inverted_sort;
   },
   edition: function (a, b) {
@@ -72,19 +72,21 @@ function filter() {
 }
 
 function getEntryRef(entry) {
-  return ' <a href="' + encodeURI('pages/entry.html?brand=' + entry.brand + '&car=' + entry.car + '&name=' + entry.name + '&year=' + entry.year) + '"><i class="fa-solid fa-chart-line"></i></a>';
+  return ` <a href="${encodeURI(`pages/entry.html?brand=${entry.brand}&car=${entry.car}&name=${entry.name}&year=${entry.year}`)}"
+    title="Mais detalhes."><i class="fa-solid fa-chart-line"></i></a>`;
 }
 
 function getVideosRef(entry) {
   if (entry.video) {
-    return ' <a href="' + encodeURI('pages/videos.html?brand=' + entry.brand + '&car=' + entry.car + '&name=' + entry.name + '&year=' + entry.year) + '"><i class="fa-solid fa-film"></i></a>';
+    return ` <a href="${encodeURI(`pages/entry-videos.html?brand=${entry.brand}&car=${entry.car}&name=${entry.name}&year=${entry.year}`)}"
+      title="Vídeos do carro."><i class="fa-solid fa-film"></i></a>`;
   } else {
     return '';
   }
 }
 
 function getBrandLogo(brand) {
-  return $('<img alt="' + brand + '" class="lazyload logo" data-src="img/logos/' + brand + '.png">');
+  return $(`<img alt="${brand}" class="lazyload logo" data-src="img/logos/${brand}.png">`);
 }
 
 function sort(elem) {
@@ -143,7 +145,7 @@ function toggleSort(elem, toggle_inverted = true) {
   for (let col2 of cols) {
     col2 = $(col2);
     if (col2.hasClass('sorted')) {
-      col2.html(col2.text() + ' ' + (col2.hasClass('inverted') ? ' <i class="fa-solid fa-angle-down"></i>' : ' <i class="fa-solid fa-angle-up"></i></i>'));
+      col2.html(`${col2.text()} <i class="fa-solid fa-angle-${col2.hasClass('inverted') ? 'down' : 'up'}"></i>`);
     } else {
       col2.html(col2.text());
     }
@@ -160,8 +162,8 @@ function updateTable(sorted) {
 
     let link = getEntryRef(entry);
     let videos = getVideosRef(entry);
-    let mb = entry.name + ' (' + entry.brand + (entry.car ? ' ' + entry.car : '') + (entry.year ? ' - ' + entry.year : '') + ')';
-    const editionHref = '<a href="' + encodeURI('pages/editions.html#edition-' + entry.edition) + '">' + entry.edition + 'ª</a>';
+    let mb = `${entry.name} (${entry.brand} ${entry.car || ' '} ${entry.year || ' - '})`;
+    const editionHref = `<a href="${encodeURI(`pages/editions.html#edition-${entry.edition}`)}">${entry.edition}ª</a>`;
     let row = $('<div class="row">').addClass(index < 3 ? 'orange' : 'green');
 
     row.append($('<div class="col-md-1 col-2">').text((index + 1).toString()));
@@ -187,11 +189,11 @@ $(document).ready(function () {
     times = results;
 
     sort('.sorted');
-    $('#brands').text([... new Set(times.map(entry => entry.brand))].length + ' Marcas');
-    $('#cars').text([... new Set(times.map(entry => entry.car))].length + ' Carros');
-    $('#drivers').text([... new Set(times.map(entry => entry.name))].length + ' Pilotos');
-    $('#editions').text([... new Set(times.map(entry => entry.edition))].length + ' Edições');
-    $('#entries').text(times.length + ' Inscrições');
+    $('#brands').text(`${[... new Set(times.map(entry => entry.brand))].length} Marcas`);
+    $('#cars').text(`${[... new Set(times.map(entry => entry.car))].length} Carros`);
+    $('#drivers').text(`${[... new Set(times.map(entry => entry.name))].length} Pilotos`);
+    $('#editions').text(`${[... new Set(times.map(entry => entry.edition))].length} Edições`);
+    $('#entries').text(`${times.length} Inscrições`);
 
     $.getJSON('results/editions.json', function (dbEditions) {
       const editions = dbEditions.sort((a, b) => {
@@ -199,7 +201,7 @@ $(document).ready(function () {
       });
 
       for (const edition of editions) {
-        $('#edition_filter').append($('<option>').attr('value', edition.edition).text(edition.edition + 'ª edição'));
+        $('#edition_filter').append($('<option>').attr('value', edition.edition).text(`${edition.edition}ª edição`));
       }
 
       new Chart($('#chart-time')[0].getContext('2d'), {
@@ -231,7 +233,7 @@ $(document).ready(function () {
               yAxisID: 'yaxis2'
             }
           ],
-          labels: editions.map(function (edition) { return edition.edition + 'ª Edição'; }),
+          labels: editions.map(function (edition) { return `${edition.edition}ª Edição`; }),
         },
         options: {
           responsive: true,
@@ -278,7 +280,7 @@ $(document).ready(function () {
                 position: 'right',
                 ticks: {
                   callback: function (value, index, values) {
-                    return value + 'ºC';
+                    return `${value}ºC`;
                   },
                   fontColor: '#1fcbb1',
                 },
@@ -294,16 +296,15 @@ $(document).ready(function () {
             callbacks: {
               beforeBody: function (items, data) {
                 let edition = editions.find(function (edition) { return (items[0].index + 1) == edition.edition; });
-                return 'Data: ' + toDate(edition.date);
+                return `Data: ${toDate(edition.date)}`;
               },
               label: function (item, data) {
                 let dataset = data.datasets[item.datasetIndex];
                 if (0 == item.datasetIndex) {
-                  return dataset.label + ': ' + milliToStr(dataset.data[item.index]);
+                  return `${dataset.label}: ${milliToStr(dataset.data[item.index])}`;
                 } else {
                   let edition = editions.find(function (edition) { return (item.index + 1) == edition.edition });
-                  let temp = edition['tempMin'] + '-' + edition['tempMax'];
-                  return 'Temperatura: ' + temp + 'ºC';
+                  return `Temperatura: ${edition['tempMin']}-${edition['tempMax']}ºC`;
                 }
               }
             },
@@ -341,7 +342,7 @@ $(document).ready(function () {
               yAxisID: 'yaxis2'
             }
           ],
-          labels: editions.map(function (edition) { return edition.edition + 'ª Edição'; }),
+          labels: editions.map(function (edition) { return `${edition.edition}ª Edição`; }),
         },
         options: {
           responsive: true,
@@ -400,7 +401,7 @@ $(document).ready(function () {
             callbacks: {
               beforeBody: function (items, data) {
                 let edition = editions.find(function (edition) { return (items[0].index + 1) == edition.edition; });
-                return 'Data: ' + toDate(edition.date);
+                return `Data: ${toDate(edition.date)}`;
               }
             },
             intersect: false,
