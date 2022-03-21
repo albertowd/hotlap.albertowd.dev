@@ -1,12 +1,12 @@
 apiVersion: v1
 kind: Pod
 metadata:
-  name: hotlap
+  name: hotlap-pod
 spec:
   containers:
-    - name: nginx
+    - name: hotlap
       hostname: hotlap.albertowd.dev
-      image: nginx:hotlap
+      image: hotlap:hotlap
       ports:
         - containerPort: 443
           hostPort: 443

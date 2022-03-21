@@ -1,7 +1,0 @@
-resources/
-apps/
-
-.gitattributes
-deploy.bat
-docker-compose.dev.yml
-Dockerfile
