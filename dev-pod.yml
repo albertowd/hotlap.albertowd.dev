@@ -6,7 +6,7 @@ spec:
   containers:
     - name: hotlap
       hostname: hotlap.albertowd.dev
-      image: hotlap:hotlap
+      image: hotlap:latest
       ports:
         - containerPort: 443
           hostPort: 443

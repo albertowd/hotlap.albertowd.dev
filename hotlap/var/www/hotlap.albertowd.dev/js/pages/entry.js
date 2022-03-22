@@ -9,6 +9,15 @@ const entry = {
 entry.car = 'null' == entry.car ? null : entry.car;
 entry.year = 'null' == entry.year ? null : entry.year;
 
+/**
+ * Fallback function to load the default entry image
+ * in case of a missing image.
+ */
+function fallbackEntryImage() {
+  this.removeEventListener('error', fallbackEntryImage);
+  this.src = "../img/entries/car.webp";
+}
+
 function getEntries(entry, times) {
   return times.filter(function (entryTime) {
     return entry.brand == entryTime.brand && entry.car == entryTime.car && entry.name == entryTime.name && entry.year == entryTime.year;
@@ -31,7 +40,7 @@ $(document).ready(function () {
   $('#brand').text(entry.brand || '-');
   $('#car').text(entry.car || '-');
   $('#year').text(entry.year || '-');
-  $('#car-img').attr('src', `../img/entries/${img}.jpg`);
+  $('#car-img').attr('src', `../img/entries/${img}.webp`).get(0).addEventListener('error', fallbackEntryImage);
   $('#driver').text(entry.name);
 
   $.getJSON('/results/results.json', function (results) {

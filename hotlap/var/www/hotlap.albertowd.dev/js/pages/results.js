@@ -29,7 +29,7 @@ $(document).ready(function () {
       resDiv.append($('<h3>').addClass('green my-4').html(`${toDate(edition.date)} - ${edition.edition}ª Edição`));
       if (resultMap[edition.edition]) {
         for (const file of resultMap[edition.edition]) {
-          const icon = 0 < file.indexOf('.pdf') ? '../img/ext/pdf.png' : '../img/ext/jpg.png';
+          const icon = 0 < file.indexOf('.pdf') ? '../img/ext/pdf.webp' : '../img/ext/webp.webp';
           resDiv.append($(`<a class="result" href="../results/${file} title="${file}>
             <img alt="File download" class="mx-2" height="24px" src=${icon} width="24px"></img> ${file}</br>`));
         }

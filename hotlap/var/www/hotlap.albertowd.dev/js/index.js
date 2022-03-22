@@ -86,7 +86,7 @@ function getVideosRef(entry) {
 }
 
 function getBrandLogo(brand) {
-  return $(`<img alt="${brand}" class="lazyload logo" data-src="img/logos/${brand}.png">`);
+  return $(`<img alt="${brand}" class="lazyload logo" data-src="img/logos/${brand}.webp">`);
 }
 
 function sort(elem) {
