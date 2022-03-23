@@ -4,9 +4,9 @@ metadata:
   name: hotlap-pod
 spec:
   containers:
-    - name: hotlap
+    - name: hotlap.albertowd.dev
       hostname: hotlap.albertowd.dev
-      image: hotlap:latest
+      image: hotlap.albertowd.dev:latest
       ports:
         - containerPort: 443
           hostPort: 443
