@@ -87,12 +87,36 @@ export default {
     meta: [
       // hid is used as unique identifier. Do not use `vmid` for it as it will not work
       {
-        content: 'Informações sobre o HotLap Velopark.',
+        content: 'Informações e dúvidas sobre o HotLap Velopark.',
         hid: 'description',
         name: 'description'
+      },
+      {
+        content: 'Informações e dúvidas sobre o Hotlap.',
+        name: 'og:description'
+      },
+      {
+        content: 'https://hotlap.albertowd.dev/img/meta/about.webp',
+        name: 'og:image'
+      },
+      {
+        content: 'pt_BR',
+        name: 'og:locale'
+      },
+      {
+        content: 'Sobre o Hotlap Velopark.',
+        name: 'og:title'
+      },
+      {
+        content: 'website',
+        name: 'og:type'
+      },
+      {
+        content: 'https://hotlap.albertowd.dev/about',
+        name: 'og:url'
       }
     ],
-    title: 'Sobre'
+    title: 'Sobre o HotLap'
   }
 }
 </script>

@@ -8,5 +8,5 @@ spec:
       hostname: hotlap.albertowd.dev
       image: hotlap.albertowd.dev:latest
       ports:
-        - containerPort: 443
-          hostPort: 443
+        - containerPort: 80
+          hostPort: 80

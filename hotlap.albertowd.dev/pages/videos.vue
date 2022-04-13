@@ -46,12 +46,36 @@ export default {
     meta: [
       // hid is used as unique identifier. Do not use `vmid` for it as it will not work
       {
-        content: 'Lista de vídeos com as voltas rápidas.',
+        content: 'Lista de vídeos com as voltas rápidas do HotLap.',
         hid: 'description',
         name: 'description'
+      },
+      {
+        content: 'Lista de vídeos com as voltas rápidas do HotLap.',
+        name: 'og:description'
+      },
+      {
+        content: 'https://hotlap.albertowd.dev/img/meta/videos.webp',
+        name: 'og:image'
+      },
+      {
+        content: 'pt_BR',
+        name: 'og:locale'
+      },
+      {
+        content: 'Vídeos do HotLap',
+        name: 'og:title'
+      },
+      {
+        content: 'website',
+        name: 'og:type'
+      },
+      {
+        content: 'https://hotlap.albertowd.dev/videos',
+        name: 'og:url'
       }
     ],
-    title: 'Vídeos'
+    title: 'Vídeos do HotLap'
   }
 }
 </script>

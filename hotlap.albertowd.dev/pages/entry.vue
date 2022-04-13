@@ -121,12 +121,36 @@ export default {
     meta: [
       // hid is used as unique identifier. Do not use `vmid` for it as it will not work
       {
-        content: 'Detalhes da inscrição.',
+        content: 'Detalhes do piloto/carro que andou no Hotlap.',
         hid: 'description',
         name: 'description'
+      },
+      {
+        content: 'IDetalhes do piloto/carro que andou no Hotlap.',
+        name: 'og:description'
+      },
+      {
+        content: 'https://hotlap.albertowd.dev/img/meta/entry.webp',
+        name: 'og:image'
+      },
+      {
+        content: 'pt_BR',
+        name: 'og:locale'
+      },
+      {
+        content: 'Inscrição do HotLap',
+        name: 'og:title'
+      },
+      {
+        content: 'website',
+        name: 'og:type'
+      },
+      {
+        content: 'https://hotlap.albertowd.dev/entry',
+        name: 'og:url'
       }
     ],
-    title: 'Inscrição'
+    title: 'Inscrição do HotLap'
   },
   methods: {
     verifyImg (_url) {

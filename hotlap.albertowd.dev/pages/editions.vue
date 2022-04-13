@@ -112,9 +112,33 @@ export default {
         content: 'Detalhes das edições já realizadas.',
         hid: 'description',
         name: 'description'
+      },
+      {
+        content: 'Detalhes das edições já realizadas.',
+        name: 'og:description'
+      },
+      {
+        content: 'https://hotlap.albertowd.dev/img/meta/editions.webp',
+        name: 'og:image'
+      },
+      {
+        content: 'pt_BR',
+        name: 'og:locale'
+      },
+      {
+        content: 'Edições do HotLap',
+        name: 'og:title'
+      },
+      {
+        content: 'website',
+        name: 'og:type'
+      },
+      {
+        content: 'https://hotlap.albertowd.dev/editions',
+        name: 'og:url'
       }
     ],
-    title: 'Edições'
+    title: 'Edições do HotLap'
   }
 }
 </script>
