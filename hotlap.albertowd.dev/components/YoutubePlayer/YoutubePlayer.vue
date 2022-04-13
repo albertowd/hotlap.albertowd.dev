@@ -1,0 +1,15 @@
+<template>
+  <v-container class="yt-video">
+    <iframe
+      frameborder="0"
+      height="480"
+      title="Vídeo de volta do HotLap"
+      type="text"
+      width="853"
+      :src="`https://www.youtube.com/embed/${url}}?autoplay=0&origin=https://hotlap.albertowd.dev/`"
+    />
+  </v-container>
+</template>
+
+<script lang="ts" src="./YoutubePlayer.ts" />
+<style scoped src="./YoutubePlayer.css" />
