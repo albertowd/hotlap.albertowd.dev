@@ -1,13 +1,14 @@
-*.* eol=lf
+*.*     eol=lf
 
-*.bat eol=crlf
-*.eot binary
-*.jpg binary
-*.jpeg binary
-*.pdf binary
-*.png binary
-*.psd binary
-*.ttf binary
-*.woff binary
+*.bat   eol=crlf
+*.eot   binary
+*.jpg   binary
+*.jpeg  binary
+*.pdf   binary
+*.png   binary
+*.psd   binary
+*.ttf   binary
+*.webp  binary
+*.woff  binary
 *.woff2 binary
-*.xcf binary
+*.xcf   binary
