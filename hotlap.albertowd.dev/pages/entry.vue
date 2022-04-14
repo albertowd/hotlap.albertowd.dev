@@ -89,7 +89,7 @@ export default {
     this.entry.car = this.$route.query.car === 'null' ? null : this.$route.query.car
     this.entry.name = this.$route.query.name === 'null' ? null : this.$route.query.name
     this.entry.year = this.$route.query.year === 'null' ? null : parseInt(this.$route.query.year)
-    this.img = `/img/entries/${this.entry.name} ${this.entry.brand} ${this.entry.car} ${this.entry.year}.webp`
+    this.img = `/img/entries/${this.entry.name} ${this.entry.brand} ${this.entry.car} ${this.entry.year}.webp`.toLowerCase()
 
     const editions = await this.$axios.$get('/results/editions.json')
     const results = await this.$axios.$get('/results/results.json')
