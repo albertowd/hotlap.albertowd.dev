@@ -18,43 +18,53 @@ export default {
   },
   data () {
     return {
-      bestFilter: true
+      bestFilter: true,
+      description: 'Classificação das voltas rápidas do HotLap.',
+      title: 'Classificação do HotLap'
     }
   },
-  head: {
-    meta: [
-      // hid is used as unique identifier. Do not use `vmid` for it as it will not work
-      {
-        content: 'Classificação das voltas rápidas do HotLap.',
-        hid: 'description',
-        name: 'description'
-      },
-      {
-        content: 'Classificação das voltas rápidas do HotLap.',
-        name: 'og:description'
-      },
-      {
-        content: 'https://hotlap.albertowd.dev/img/meta/leaderboard.webp',
-        name: 'og:image'
-      },
-      {
-        content: 'pt_BR',
-        name: 'og:locale'
-      },
-      {
-        content: 'Classificação do HotLap',
-        name: 'og:title'
-      },
-      {
-        content: 'website',
-        name: 'og:type'
-      },
-      {
-        content: 'https://hotlap.albertowd.dev/',
-        name: 'og:url'
-      }
-    ],
-    title: "Classificação do HotLap"
+  head () {
+    return {
+      meta: [
+        // hid is used as unique identifier. Do not use `vmid` for it as it will not work
+        {
+          content: this.title,
+          hid: 'apple-mobile-web-app-title',
+          name: 'apple-mobile-web-app-title'
+        },
+        {
+          content: this.description,
+          hid: 'description',
+          name: 'description'
+        },
+        {
+          content: this.description,
+          hid: 'og:description',
+          name: 'og:description'
+        },
+        {
+          content: 'https://hotlap.albertowd.dev/img/meta/leaderboard.webp',
+          hid: 'og:image',
+          name: 'og:image'
+        },
+        {
+          content: 'pt_BR',
+          hid: 'og:locale',
+          name: 'og:locale'
+        },
+        {
+          content: this.title,
+          hid: 'og:title',
+          name: 'og:title'
+        },
+        {
+          content: 'https://hotlap.albertowd.dev/',
+          hid: 'og:url',
+          name: 'og:url'
+        }
+      ],
+      title: this.title
+    }
   }
 }
 </script>

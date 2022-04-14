@@ -69,6 +69,7 @@ export default {
     return {
       avg: '-',
       best: '-',
+      description: 'Detalhes do piloto/carro que andou no Hotlap.',
       editions: [],
       entries: [],
       entry: {
@@ -78,6 +79,7 @@ export default {
         year: this.$route.query.year
       },
       img: '',
+      title: 'Inscrição do HotLap',
       videos: [],
       worst: '-'
     }
@@ -117,40 +119,48 @@ export default {
       this.videos = this.entries.filter(entry => entry.video)
     }
   },
-  head: {
-    meta: [
-      // hid is used as unique identifier. Do not use `vmid` for it as it will not work
-      {
-        content: 'Detalhes do piloto/carro que andou no Hotlap.',
-        hid: 'description',
-        name: 'description'
-      },
-      {
-        content: 'IDetalhes do piloto/carro que andou no Hotlap.',
-        name: 'og:description'
-      },
-      {
-        content: 'https://hotlap.albertowd.dev/img/meta/entry.webp',
-        name: 'og:image'
-      },
-      {
-        content: 'pt_BR',
-        name: 'og:locale'
-      },
-      {
-        content: 'Inscrição do HotLap',
-        name: 'og:title'
-      },
-      {
-        content: 'website',
-        name: 'og:type'
-      },
-      {
-        content: 'https://hotlap.albertowd.dev/entry',
-        name: 'og:url'
-      }
-    ],
-    title: 'Inscrição do HotLap'
+  head () {
+    return {
+      meta: [
+        // hid is used as unique identifier. Do not use `vmid` for it as it will not work
+        {
+          content: this.title,
+          hid: 'apple-mobile-web-app-title',
+          name: 'apple-mobile-web-app-title'
+        },
+        {
+          content: this.description,
+          hid: 'description',
+          name: 'description'
+        },
+        {
+          content: this.description,
+          hid: 'og:description',
+          name: 'og:description'
+        },
+        {
+          content: 'https://hotlap.albertowd.dev/img/meta/entry.webp',
+          hid: 'og:image',
+          name: 'og:image'
+        },
+        {
+          content: 'pt_BR',
+          hid: 'og:title',
+          name: 'og:title'
+        },
+        {
+          content: this.title,
+          hid: 'og:title',
+          name: 'og:title'
+        },
+        {
+          content: 'https://hotlap.albertowd.dev/entry',
+          hid: 'og:url',
+          name: 'og:url'
+        }
+      ],
+      title: this.title
+    }
   },
   methods: {
     verifyImg (_url) {

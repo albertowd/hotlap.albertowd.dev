@@ -81,7 +81,9 @@ export default {
   },
   data () {
     return {
-      editions: []
+      description: 'Detalhes das edições já realizadas.',
+      editions: [],
+      title: 'Edições do HotLap'
     }
   },
   async fetch () {
@@ -105,40 +107,48 @@ export default {
     }
     this.editions = rawEditions
   },
-  head: {
-    meta: [
-      // hid is used as unique identifier. Do not use `vmid` for it as it will not work
-      {
-        content: 'Detalhes das edições já realizadas.',
-        hid: 'description',
-        name: 'description'
-      },
-      {
-        content: 'Detalhes das edições já realizadas.',
-        name: 'og:description'
-      },
-      {
-        content: 'https://hotlap.albertowd.dev/img/meta/editions.webp',
-        name: 'og:image'
-      },
-      {
-        content: 'pt_BR',
-        name: 'og:locale'
-      },
-      {
-        content: 'Edições do HotLap',
-        name: 'og:title'
-      },
-      {
-        content: 'website',
-        name: 'og:type'
-      },
-      {
-        content: 'https://hotlap.albertowd.dev/editions',
-        name: 'og:url'
-      }
-    ],
-    title: 'Edições do HotLap'
+  head() {
+    return {
+      meta: [
+        // hid is used as unique identifier. Do not use `vmid` for it as it will not work
+        {
+          content: this.title,
+          hid: 'apple-mobile-web-app-title',
+          name: 'apple-mobile-web-app-title'
+        },
+        {
+          content: this.description,
+          hid: 'description',
+          name: 'description'
+        },
+        {
+          content: this.description,
+          hid: 'og:description',
+          name: 'og:description'
+        },
+        {
+          content: 'https://hotlap.albertowd.dev/img/meta/editions.webp',
+          hid: 'og:image',
+          name: 'og:image'
+        },
+        {
+          content: 'pt_BR',
+          hid: 'og:locale',
+          name: 'og:locale'
+        },
+        {
+          content: this.title,
+          hid: 'og:title',
+          name: 'og:title'
+        },
+        {
+          content: 'https://hotlap.albertowd.dev/editions',
+          hid: 'og:url',
+          name: 'og:url'
+        }
+      ],
+      title: this.title
+    }
   }
 }
 </script>

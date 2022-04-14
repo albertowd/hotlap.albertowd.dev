@@ -53,40 +53,54 @@
 <script>
 export default {
   name: 'TrackPage',
-  head: {
-    meta: [
-      // hid is used as unique identifier. Do not use `vmid` for it as it will not work
-      {
-        content: 'Informações sobre a pista do HotLap.',
-        hid: 'description',
-        name: 'description'
-      },
-      {
-        content: 'Informações sobre a pista do HotLap.',
-        name: 'og:description'
-      },
-      {
-        content: 'https://hotlap.albertowd.dev/img/meta/track.webp',
-        name: 'og:image'
-      },
-      {
-        content: 'pt_BR',
-        name: 'og:locale'
-      },
-      {
-        content: 'A Pista do HotLap',
-        name: 'og:title'
-      },
-      {
-        content: 'website',
-        name: 'og:type'
-      },
-      {
-        content: 'https://hotlap.albertowd.dev/track',
-        name: 'og:url'
-      }
-    ],
-    title: 'A Pista do HotLap'
+  data () {
+    return {
+      description: 'Informações sobre a pista do HotLap.',
+      title: 'A Pista do HotLap'
+    }
+  },
+  head () {
+    return {
+      meta: [
+        // hid is used as unique identifier. Do not use `vmid` for it as it will not work
+        {
+          content: this.title,
+          hid: 'apple-mobile-web-app-title',
+          name: 'apple-mobile-web-app-title'
+        },
+        {
+          content: this.description,
+          hid: 'description',
+          name: 'description'
+        },
+        {
+          content: this.description,
+          hid: 'og:description',
+          name: 'og:description'
+        },
+        {
+          content: 'https://hotlap.albertowd.dev/img/meta/track.webp',
+          hid: 'og:image',
+          name: 'og:image'
+        },
+        {
+          content: 'pt_BR',
+          hid: 'og:locale',
+          name: 'og:locale'
+        },
+        {
+          content: this.title,
+          hid: 'og:title',
+          name: 'og:title'
+        },
+        {
+          content: 'https://hotlap.albertowd.dev/track',
+          hid: 'og:url',
+          name: 'og:url'
+        }
+      ],
+      title: this.title
+    }
   }
 }
 </script>
