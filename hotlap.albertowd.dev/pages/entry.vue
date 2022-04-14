@@ -145,8 +145,8 @@ export default {
         },
         {
           content: 'pt_BR',
-          hid: 'og:title',
-          name: 'og:title'
+          hid: 'og:locale',
+          name: 'og:locale'
         },
         {
           content: this.title,
