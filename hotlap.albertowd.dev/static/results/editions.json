@@ -268,5 +268,38 @@
         "tempMax": 22,
         "tempMin": 20,
         "track": "VP 1500"
+    },
+    {
+        "bugs": false,
+        "clouds": true,
+        "date": "2022-06-25T22:00Z",
+        "edition": 16,
+        "event": "Hotlap Velopark",
+        "img": "/img/editions/16.webp",
+        "light": false,
+        "rain": false,
+        "results": [],
+        "snow": false,
+        "tempMax": 12,
+        "tempMin": 10,
+        "track": "VP 1500"
+    },
+    {
+        "bugs": false,
+        "clouds": false,
+        "date": "2022-10-08T22:00Z",
+        "edition": 17,
+        "event": "Hotlap Velopark",
+        "img": "/img/editions/17.webp",
+        "light": false,
+        "rain": false,
+        "results": [
+            "Hotlap Velopark - 17ª Edição.pdf",
+            "Hotlap Velopark - 17ª Edição - Volta a Volta.pdf"
+        ],
+        "snow": false,
+        "tempMax": 15,
+        "tempMin": 14,
+        "track": "VP 1500"
     }
 ]
