@@ -39,6 +39,9 @@
     "typescript": "^5",
     "vue-jest": "^3"
   },
+  "engines": {
+    "node": "24.x"
+  },
   "name": "hotlap.albertowd.dev",
   "overrides": {
     "@vercel/analytics": {
