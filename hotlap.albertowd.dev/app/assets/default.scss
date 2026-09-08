@@ -1,0 +1,17 @@
+a {
+    color: rgb(var(--v-theme-primary));
+    font-weight: bold;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #1fcbb1 !important;
+}
+
+i:hover {
+    color: #1fcbb1 !important;
+}
+
+ul {
+    list-style-type: none;
+}

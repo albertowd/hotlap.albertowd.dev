@@ -1,0 +1,4 @@
+/* Vuetify 3 dropped `disabled` on v-icon, which used to grey them out. */
+.weather-icon--off {
+  color: rgba(255, 255, 255, 0.38) !important;
+}

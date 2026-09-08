@@ -1,5 +1,7 @@
 # hotlap.albertowd.dev
 
+Nuxt 4 + Vuetify 4 single page app showing the HotLap Velopark standings.
+
 ## Build Setup
 
 ```bash
@@ -9,61 +11,40 @@ $ npm install
 # serve with hot reload at localhost:3000
 $ npm run dev
 
-# build for production and launch server
-$ npm run build
+# generate the static site
+$ npm run generate
+
+# preview the production build
 $ npm run start
 
-# generate static project
-$ npm run generate
+# lint, typecheck and unit tests
+$ npm run lint
+$ npm run typecheck
+$ npm test
 ```
 
-For detailed explanation on how things work, check out the [documentation](https://nuxtjs.org).
+`npm run generate` writes the static site to `.output/public`. On Vercel, Nitro
+switches to its Vercel preset and writes `.vercel/output/static` instead.
 
-## Special Directories
+## Directories
 
-You can create the following extra directories, some of which have special behaviors. Only `pages` is required; you can delete them if you don't want to use their functionality.
+The app lives under `app/`, which Nuxt 4 uses as its source directory.
 
-### `assets`
+| Path | Contents |
+| --- | --- |
+| `app/pages` | Routes; the file name becomes the URL. |
+| `app/layouts` | Page chrome — app bar, navigation drawer, footer. |
+| `app/components` | Components, one folder each holding `.vue`, `.ts` and `.css`. |
+| `app/composables` | Auto-imported composables, e.g. `useHotlapSeo`. |
+| `app/plugins` | Vuetify setup and the analytics loader. |
+| `app/utils` | Auto-imported helpers, e.g. lap time formatting. |
+| `app/types` | Shared types for the results and editions JSON. |
+| `public` | Served as-is: images, the results PDFs and the JSON data. |
+| `test` | Vitest unit and component tests. |
 
-The assets directory contains your uncompiled assets such as Stylus or Sass files, images, or fonts.
+## Analytics
 
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/directory-structure/assets).
-
-### `components`
-
-The components directory contains your Vue.js components. Components make up the different parts of your page and can be reused and imported into your pages, layouts and even other components.
-
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/directory-structure/components).
-
-### `layouts`
-
-Layouts are a great help when you want to change the look and feel of your Nuxt app, whether you want to include a sidebar or have distinct layouts for mobile and desktop.
-
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/directory-structure/layouts).
-
-
-### `pages`
-
-This directory contains your application views and routes. Nuxt will read all the `*.vue` files inside this directory and setup Vue Router automatically.
-
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/get-started/routing).
-
-### `plugins`
-
-The plugins directory contains JavaScript plugins that you want to run before instantiating the root Vue.js Application. This is the place to add Vue plugins and to inject functions or constants. Every time you need to use `Vue.use()`, you should create a file in `plugins/` and add its path to plugins in `nuxt.config.js`.
-
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/directory-structure/plugins).
-
-### `static`
-
-This directory contains your static files. Each file inside this directory is mapped to `/`.
-
-Example: `/static/robots.txt` is mapped as `/robots.txt`.
-
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/directory-structure/static).
-
-### `store`
-
-This directory contains your Vuex store files. Creating a file in this directory automatically activates Vuex.
-
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/directory-structure/store).
+Both the Google tag and Vercel Web Analytics are loaded by
+`app/plugins/analytics.client.ts`, which skips them entirely on localhost.
+Vercel Web Analytics is additionally limited to builds that Vercel runs, since
+its script is only served from `/_vercel/insights` there.

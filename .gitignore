@@ -1,0 +1,5 @@
+# Claude Code local state, including git worktrees it manages.
+.claude/
+
+# Playwright MCP run artifacts.
+.playwright-mcp/
