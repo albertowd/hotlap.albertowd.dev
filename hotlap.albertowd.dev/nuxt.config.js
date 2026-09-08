@@ -1,5 +1,9 @@
 import colors from 'vuetify/es5/util/colors'
 
+// Vercel sets VERCEL=1 on every build it runs. Web Analytics is served from
+// /_vercel/insights, so it is only worth shipping on a Vercel deployment.
+const onVercel = Boolean(process.env.VERCEL)
+
 export default {
   // Disable server-side rendering: https://go.nuxtjs.dev/ssr-mode
   ssr: false,
@@ -29,7 +33,13 @@ export default {
 
   // Plugins to run before rendering page: https://go.nuxtjs.dev/config-plugins
   plugins: [
+    '~/plugins/analytics.client'
   ],
+
+  // Build-time flags exposed to the client bundle: https://go.nuxtjs.dev/config-env
+  env: {
+    VERCEL_ANALYTICS: onVercel ? '1' : ''
+  },
 
   // Auto import components: https://go.nuxtjs.dev/config-components
   components: true,
@@ -58,8 +68,13 @@ export default {
     baseURL: '/'
   },
 
+  // GTM module configuration: https://github.com/nuxt-community/gtm-module
   gtm: {
-    id: 'G-Q6JCM5FMLL'
+    id: 'G-Q6JCM5FMLL',
+    // Defer loading to ~/plugins/analytics.client, which skips localhost.
+    autoInit: false,
+    // Pointless in a JS-only SPA (ssr: false) and it would fire on localhost.
+    noscript: false
   },
 
   // PWA module configuration: https://go.nuxtjs.dev/pwa

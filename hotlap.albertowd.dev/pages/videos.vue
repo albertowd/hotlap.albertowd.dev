@@ -49,11 +49,11 @@ export default {
       meta: [
         // hid is used as unique identifier. Do not use `vmid` for it as it will not work
         {
-            content: this.title,
-            hid: 'apple-mobile-web-app-title',
-            name: 'apple-mobile-web-app-title'
-          },
-          {
+          content: this.title,
+          hid: 'apple-mobile-web-app-title',
+          name: 'apple-mobile-web-app-title'
+        },
+        {
           content: this.description,
           hid: 'description',
           name: 'description'
